@@ -123,10 +123,36 @@ static Task ParseFeeds()
 static async Task SourceConfiguration()
 {
     var registry = await SourceRegistry.LoadAsync(Path.Combine(AppContext.BaseDirectory, "sources.json"));
-    Assert(registry.Sources.Count == 4, "Expected two publisher feeds and two permitted news-aggregator feeds.");
+    Assert(registry.Sources.Count == 13, "Expected the existing feeds, authorized restricted feeds, and blocked forum record.");
     Assert(registry.Sources.All(source => source.LegalRating is "green" or "amber" or "red"), "Every source needs a known legal rating.");
-    Assert(registry.Sources.All(source => source.Enabled), "All verified and user-authorized RSS sources should be enabled.");
-    Assert(registry.Sources.All(source => source.RssClassification is "rss-ok" or "rss-caution"), "Enabled sources need an allowed RSS classification.");
+    Assert(registry.Sources.Count(source => source.Enabled) == 12, "All accessible and authorized feeds should be enabled.");
+    Assert(registry.Sources.Where(source => source.Enabled)
+            .All(source => source.RssClassification is "rss-ok" or "rss-caution"),
+        "Enabled sources need an allowed RSS classification.");
+    var newlyAuthorizedIds = new[]
+    {
+        "coventrylive-transfer",
+        "bbc-coventry-city",
+        "guardian-football",
+        "teamtalk-football",
+        "football365",
+        "talksport-football",
+        "youtube-all-things-sky-blue",
+        "youtube-sky-blue-fans-tv"
+    };
+    var newlyAuthorizedSources = registry.Sources
+        .Where(source => newlyAuthorizedIds.Contains(source.Id, StringComparer.Ordinal))
+        .ToList();
+    Assert(newlyAuthorizedSources.Count == newlyAuthorizedIds.Length
+            && newlyAuthorizedSources.All(source => source.Enabled
+                && source.RssClassification == "rss-caution"
+                && source.LegalRating == "amber"
+                && source.PublicMetadataUseApproved
+                && source.AllowedFields.SequenceEqual(["headline", "sourceName", "publishedAt", "canonicalUrl"])),
+        "Written-permission sources should be enabled, caution-classified and metadata-only.");
+    var blockedForum = registry.Sources.Single(source => source.Id == "skybluestalk-coventry-forum");
+    Assert(!blockedForum.Enabled && blockedForum.RssClassification == "rss-no",
+        "The forum's HTTP 403 must remain disabled until the public endpoint works without bypassing the block.");
     Assert(registry.Sources.Where(source => source.Id is "google-news-coventry-transfer" or "bing-news-coventry-transfer")
             .All(source => source.RssClassification == "rss-caution"
                 && source.LegalRating == "amber"
@@ -569,6 +595,10 @@ static Task Classifies()
         "Unrated sources should be weak rumours.");
     Assert(RumourProcessor.ClassifyCredibility(new FeedItem("Transfer update", "https://bbc.com/sport/a", "BBC Sport", null)) == "reputableReport",
         "Recognised news sources should be reputable reports.");
+    Assert(RumourProcessor.ClassifyCredibility(new FeedItem("Transfer update", "https://theguardian.com/football/a", "The Guardian", null)) == "reputableReport",
+        "The Guardian should retain its established publisher credibility classification.");
+    Assert(RumourProcessor.ClassifyCredibility(new FeedItem("Transfer update", "https://football365.com/news/a", "Football365", null)) == "plausibleRumour",
+        "Football365 should be recognized as a secondary transfer-reporting source.");
     return Task.CompletedTask;
 }
 

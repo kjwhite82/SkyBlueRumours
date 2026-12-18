@@ -218,11 +218,11 @@ public sealed class RumourProcessor
         {
             return "pureGossip";
         }
-        if (ContainsAny(item.SourceName, "BBC", "Sky Sports", "The Athletic", "CoventryLive", "Coventry Telegraph", "Reuters", "Associated Press"))
+        if (ContainsAny(item.SourceName, "BBC", "Sky Sports", "The Athletic", "The Guardian", "CoventryLive", "Coventry Telegraph", "Reuters", "Associated Press"))
         {
             return "reputableReport";
         }
-        if (ContainsAny(item.SourceName, "Football League World", "Football Insider", "TEAMtalk", "talkSPORT", "90min"))
+        if (ContainsAny(item.SourceName, "Football League World", "Football Insider", "Football365", "TEAMtalk", "talkSPORT", "90min"))
         {
             return "plausibleRumour";
         }

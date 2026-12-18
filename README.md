@@ -22,7 +22,7 @@ A free, static website for Coventry City transfer links. It publishes only sourc
 
 ### Rumour sources
 
-See [`docs/sources.md`](docs/sources.md) for the feed inventory, endpoint checks, RSS classification, terms/robots evidence, and discovery scores. [`collector/sources.json`](collector/sources.json) is the runtime registry. It currently has **4 enabled RSS-CAUTION feeds**: The72 and Sport Witness are primary publisher feeds; Google News and Bing News are secondary aggregators. The user confirmed written permission for automated collection and public-site display from Google/Bing; that permission is user-provided and its documents are not stored in the repository. Aggregator items are metadata-only: headline, source, date and prominent link. No article text, feed excerpts or images are used.
+See [`docs/sources.md`](docs/sources.md) for the feed inventory, endpoint checks, RSS classification, terms/robots evidence, and discovery scores. [`collector/sources.json`](collector/sources.json) is the runtime registry. It now has **12 enabled RSS-CAUTION feeds**: The72, Sport Witness, CoventryLive, BBC Sport, The Guardian, TEAMtalk, Football365, talkSPORT, Google News, Bing News, and two Coventry fan YouTube Atom feeds. You confirmed written permission for automated collection and public-site metadata display from the publishers whose terms or robots rules otherwise restricted this use; those confirmations are user-provided and the documents are not stored in the repository. All sources are metadata-only: headline, source, date and prominent link. No article text, feed excerpts or images are used. Sky Blues Talk remains disabled because its public RSS endpoint returns HTTP 403.
 
 The `rssClassification` field is the fetch policy: RSS-NO is never fetched, while RSS-OK and RSS-CAUTION may be enabled. `legalRating` is retained as audit information and does not exclude a source. Set `enabled: false` for an immediate per-source kill switch. Recheck the terms and robots evidence in [`docs/sources.md`](docs/sources.md) before adding or re-enabling a feed.
 
@@ -97,7 +97,7 @@ GitHub Pages hosting itself needs no Azure resource, API key, card, or paid serv
 
 ## Known limitations
 
-- All four enabled feeds are RSS-CAUTION and metadata-only. The aggregator feeds rely on user-confirmed written permission; disable them if that permission is withdrawn or their access conditions change.
+- All twelve enabled feeds are RSS-CAUTION and metadata-only. Several rely on user-confirmed written permission; disable them if that permission is withdrawn or their access conditions change. YouTube feeds may contain stale or non-transfer video titles and are filtered by the same relevance rules.
 - Player names/current clubs/fees are not inferred from article text. They are populated only when dependable metadata is available; current version intentionally avoids reading full publisher articles.
 - Credibility and rumour type use transparent keyword/source heuristics. A human should check the linked article, and official status should be independently verified.
 - The outrageousness measure is subjective and intentionally for entertainment.
