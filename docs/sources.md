@@ -84,13 +84,14 @@ The scheduled workflow runs daily at 07:00 UTC and supports `workflow_dispatch`.
 <!-- AUTO SOURCE DISCOVERY START -->
 ### Daily discovery and health check
 
-Checked: **2026-12-18**. This run validates the reviewed publisher/feed candidate catalog; it does not use Google/Bing RSS as a general web-search discovery mechanism or use an unapproved search API. The two configured News RSS feeds are separate, user-authorized collection sources.
+Checked: **2026-12-18**. This run validates the reviewed publisher/feed candidate catalog; it does not use Google/Bing RSS or an unapproved search API.
 
 | Source / decision | Outcome |
 |---|---|
 | Checked the reviewed publisher/feed candidate catalog. No general search-engine RSS or unapproved search API is used. | recorded |
 
 <!-- AUTO SOURCE DISCOVERY END -->
+
 
 
 
