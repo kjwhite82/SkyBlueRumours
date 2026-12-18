@@ -57,7 +57,7 @@ It reads `collector\sources.json` and updates `site\data\rumours.json` and `site
 
 GitHub Pages is the recommended host: it serves this static site free for public repositories and needs no card or hosting secret.
 
-For a public project repository named `OWNER/REPOSITORY`, the expected URL is `https://OWNER.github.io/REPOSITORY/`. A user or organization site repository named `OWNER.github.io` is served at `https://OWNER.github.io/`.
+GitHub Pages project-site paths preserve the repository-name capitalization. This repository is served at `https://kjwhite82.github.io/SkyBlueRumours/` (the lowercase `/skybluerumours/` path returns 404). In general, a public project repository named `OWNER/REPOSITORY` is served at `https://OWNER.github.io/REPOSITORY/`. A user or organization site repository named `OWNER.github.io` is served at `https://OWNER.github.io/`.
 
 After pushing the project to the repository's `main` branch:
 
