@@ -28,7 +28,7 @@ jobs:
           dotnet-version: 8.0.x
       - name: Build collector and tests
         run: dotnet build SkyBlueRumourMill.sln --configuration Release
-      - name: Collect cleared sources and preserve last good data
+      - name: Collect enabled RSS feeds and preserve last good data
         run: dotnet run --project src/SkyBlueRumourMill.Collector/SkyBlueRumourMill.Collector.csproj --configuration Release -- collect --sources collector/sources.json --output site/data/rumours.json --cache site/data/feed-cache.json --diagnostics collector/source-diagnostics.json --samples site/data/sample-rumours.json
       - name: Save updated data and HTTP validators
         run: |

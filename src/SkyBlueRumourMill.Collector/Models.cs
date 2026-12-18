@@ -59,7 +59,9 @@ public sealed record SourceDiagnostic(
     int ConsecutiveFailures,
     int ConsecutiveEmptyRuns,
     DateTimeOffset? CooldownUntilUtc,
-    string? Message);
+    string? Message,
+    string? FeedUrl = null,
+    string? RssClassification = null);
 
 public sealed record SourceDiscoveryCandidate(
     SourceDefinition Source,

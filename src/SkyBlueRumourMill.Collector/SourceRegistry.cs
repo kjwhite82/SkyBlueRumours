@@ -28,9 +28,15 @@ public sealed class SourceRegistry
                 throw new InvalidDataException($"Source '{source.Id}' has invalid legal rating '{source.LegalRating}'.");
             }
 
-            if (source.Enabled && source.LegalRating == "red")
+            if (source.RssClassification is not ("rss-ok" or "rss-caution" or "rss-no"))
             {
-                throw new InvalidDataException($"RED source '{source.Id}' must never be enabled.");
+                throw new InvalidDataException(
+                    $"Source '{source.Id}' has invalid RSS classification '{source.RssClassification}'.");
+            }
+
+            if (source.Enabled && source.RssClassification == "rss-no")
+            {
+                throw new InvalidDataException($"RSS-NO source '{source.Id}' must never be enabled.");
             }
         }
     }
@@ -46,12 +52,13 @@ public sealed record SourceDefinition
     public required string Type { get; init; }
     public bool Enabled { get; init; }
     public required string LegalRating { get; init; }
+    public string RssClassification { get; init; } = "rss-ok";
     public required bool AutomationAllowed { get; init; }
     public required bool RobotsAllowed { get; init; }
     public required string AttributionText { get; init; }
     public List<string> AllowedFields { get; init; } = [];
     public required string RateLimitNotes { get; init; }
-    public required string TermsUrl { get; init; }
+    public string? TermsUrl { get; init; }
     public required string LastChecked { get; init; }
     public required int OutrageousnessPotential { get; init; }
     public required string Restrictions { get; init; }

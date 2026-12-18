@@ -33,7 +33,7 @@ public sealed class SourceDiscovery(HttpClient httpClient)
         var now = DateTimeOffset.UtcNow;
         var decisions = new List<string>
         {
-            "Web-wide search was not run: this project is configured for manual candidate review. Only the reviewed candidate list was checked."
+            "Checked the reviewed publisher/feed candidate catalog. No general search-engine RSS or unapproved search API is used."
         };
         var health = new Dictionary<string, (string Status, string? Message)>(StringComparer.Ordinal);
         for (var index = 0; index < registry.Sources.Count; index++)
@@ -94,11 +94,16 @@ public sealed class SourceDiscovery(HttpClient httpClient)
                 cached?.LastItemsReturned ?? 0,
                 cached?.LastCoventryMatches ?? 0,
                 cached?.LastTransferMatches ?? 0,
-                source.CacheItems ? cached?.Items.Count ?? 0 : 0,
+                source.CacheItems
+                    ? cached?.Items.Count(item =>
+                        RumourProcessor.IsRelevantHeadline(item, registry.CoventryPlayerCoachAliases)) ?? 0
+                    : 0,
                 cached?.ConsecutiveFailures ?? 0,
                 cached?.ConsecutiveEmptyRuns ?? 0,
                 cached?.CooldownUntilUtc,
-                sourceHealth.Message ?? cached?.LastError ?? source.Restrictions);
+                sourceHealth.Message ?? cached?.LastError ?? source.Restrictions,
+                source.FeedUrl,
+                source.RssClassification);
         }).ToList();
 
         var knownIds = registry.Sources.Select(source => source.Id).ToHashSet(StringComparer.Ordinal);
@@ -127,9 +132,15 @@ public sealed class SourceDiscovery(HttpClient httpClient)
                 continue;
             }
 
-            if (source.LegalRating == "red")
+            if (source.RssClassification == "rss-no")
             {
-                decisions.Add($"Rejected {source.Name}: RED source; it cannot be enabled or fetched.");
+                decisions.Add($"Rejected {source.Name}: RSS-NO source; it cannot be enabled or fetched.");
+                continue;
+            }
+
+            if (source.RssClassification is not ("rss-ok" or "rss-caution"))
+            {
+                decisions.Add($"Rejected {source.Name}: unknown RSS classification '{source.RssClassification}'.");
                 continue;
             }
 
@@ -139,20 +150,20 @@ public sealed class SourceDiscovery(HttpClient httpClient)
                 continue;
             }
 
-            if (string.IsNullOrWhiteSpace(candidate.UseEvidence)
-                || string.IsNullOrWhiteSpace(source.TermsUrl))
+            if (string.IsNullOrWhiteSpace(candidate.UseEvidence))
             {
-                decisions.Add($"Deferred {source.Name}: checked terms evidence is required before endpoint validation.");
+                decisions.Add($"Deferred {source.Name}: checked feed/terms evidence is required before endpoint validation.");
                 continue;
             }
 
-            if (!Uri.TryCreate(source.TermsUrl, UriKind.Absolute, out var termsUri)
-                || termsUri.Scheme != Uri.UriSchemeHttps
+            if (source.TermsUrl is not null
+                && (!Uri.TryCreate(source.TermsUrl, UriKind.Absolute, out var termsUri)
+                    || termsUri.Scheme != Uri.UriSchemeHttps)
                 || string.IsNullOrWhiteSpace(source.AttributionText)
                 || !new[] { "headline", "sourceName", "publishedAt", "canonicalUrl" }
                     .All(field => source.AllowedFields.Contains(field, StringComparer.OrdinalIgnoreCase)))
             {
-                decisions.Add($"Deferred {source.Name}: HTTPS terms, attribution, and the required metadata-only fields must be documented.");
+                decisions.Add($"Deferred {source.Name}: HTTPS terms when available, attribution, and metadata-only fields must be documented.");
                 continue;
             }
 
@@ -215,7 +226,7 @@ public sealed class SourceDiscovery(HttpClient httpClient)
                     .Where(item => RumourProcessor.IsRelevantHeadline(item, registry.CoventryPlayerCoachAliases))
                     .ToList();
                 var recent = relevant.Any(item =>
-                    item.PublishedAtUtc is { } published && published >= now.AddDays(-14));
+                    item.PublishedAtUtc is { } published && published >= now.AddDays(-30));
                 var coventryMatches = parsed.Count(item =>
                     RumourProcessor.MentionsCoventry(item.Headline, registry.CoventryPlayerCoachAliases));
                 var transferMatches = parsed.Count(item => RumourProcessor.IsTransferHeadline(item.Headline));
@@ -230,7 +241,7 @@ public sealed class SourceDiscovery(HttpClient httpClient)
                 if (!recent)
                 {
                     diagnostics.Add(CandidateDiagnostic(source, "stale", "No relevant item was published within the last 14 days."));
-                    decisions.Add($"Rejected {source.Name}: relevant items were not recent (14-day limit).");
+                    decisions.Add($"Rejected {source.Name}: relevant items were not recent (30-day limit).");
                     continue;
                 }
 
@@ -286,7 +297,21 @@ public sealed class SourceDiscovery(HttpClient httpClient)
     }
 
     private static SourceDiagnostic CandidateDiagnostic(SourceDefinition source, string status, string message) =>
-        new(source.Id, source.Name, false, status, 0, 0, 0, 0, 0, 0, null, message);
+        new(
+            source.Id,
+            source.Name,
+            false,
+            status,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            message,
+            source.FeedUrl,
+            source.RssClassification);
 
     private static async Task UpdateDocumentationAsync(
         string path,
@@ -305,7 +330,7 @@ public sealed class SourceDiscovery(HttpClient httpClient)
             .AppendLine(DocumentationMarkers[0])
             .AppendLine("### Daily discovery and health check")
             .AppendLine()
-            .AppendLine($"Checked: **{report.CheckedOn:yyyy-MM-dd}**. Web-wide search is not configured; this run checked only manually reviewed candidates.")
+            .AppendLine($"Checked: **{report.CheckedOn:yyyy-MM-dd}**. This run validates the reviewed publisher/feed candidate catalog; it does not use Google/Bing RSS or an unapproved search API.")
             .AppendLine()
             .AppendLine("| Source / decision | Outcome |")
             .AppendLine("|---|---|");

@@ -1,58 +1,281 @@
 {
-  "lastUpdatedUtc": null,
-  "lastAttemptedAtUtc": "2026-12-18T15:06:56.546982+00:00",
-  "isSampleData": true,
-  "isStaleData": true,
-  "fallbackMessage": "Live collection returned no usable stories. These clearly labelled examples are fictional.",
+  "lastUpdatedUtc": "2026-12-18T15:29:05.3577575+00:00",
+  "lastAttemptedAtUtc": "2026-12-18T15:29:05.3577575+00:00",
+  "isSampleData": false,
+  "isStaleData": false,
+  "fallbackMessage": null,
   "rumours": [
     {
-      "id": "sample-moon-rock",
-      "headline": "ILLUSTRATIVE SAMPLE \u2014 Fictional forward linked with Coventry City for one gold-plated moon rock",
+      "id": "e4835ef7e06ecb9d",
+      "headline": "Sheffield United target January move for Coventry City man",
       "summary": "",
-      "sourceName": "Illustrative sample",
-      "url": "",
-      "sourceId": "sample",
+      "sourceName": "The72 \u2014 Coventry City",
+      "url": "https://the72.co.uk/2026/12/17/sheffield-united-eye-coventry-city-kaine-kesler-hayden/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=sheffield-united-eye-coventry-city-kaine-kesler-hayden",
+      "sourceId": "the72-coventry",
       "legalRating": "amber",
-      "sources": [],
-      "publishedAtUtc": null,
-      "firstSeenAtUtc": "2026-12-18T15:06:56.546982+00:00",
-      "playerName": "Fictional forward",
-      "currentClub": "Lunar League",
-      "linkedClub": "Coventry City",
-      "type": "incoming",
-      "reportedFee": "one moon rock",
-      "credibility": "weakRumour",
-      "outrageousnessScore": 10,
-      "outrageousnessExplanation": "This is an entirely fictional example with an impossible fee; it is not a real transfer report.",
-      "tags": [
-        "Coventry City",
-        "Transfer news",
-        "Fictional demo"
-      ]
-    },
-    {
-      "id": "sample-lunar-swoop",
-      "headline": "ILLUSTRATIVE SAMPLE \u2014 Sky Blues launch a fictional swoop for a striker from the Lunar League",
-      "summary": "",
-      "sourceName": "Illustrative sample",
-      "url": "",
-      "sourceId": "sample",
-      "legalRating": "amber",
-      "sources": [],
-      "publishedAtUtc": null,
-      "firstSeenAtUtc": "2026-12-18T15:06:56.546982+00:00",
-      "playerName": "Fictional striker",
-      "currentClub": "Lunar League",
+      "sources": [
+        {
+          "sourceId": "the72-coventry",
+          "sourceName": "The72 \u2014 Coventry City",
+          "url": "https://the72.co.uk/2026/12/17/sheffield-united-eye-coventry-city-kaine-kesler-hayden/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=sheffield-united-eye-coventry-city-kaine-kesler-hayden",
+          "publishedAtUtc": "2026-12-17T10:14:17+00:00",
+          "legalRating": "amber",
+          "attributionText": "The72"
+        }
+      ],
+      "publishedAtUtc": "2026-12-17T10:14:17+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
       "linkedClub": "Coventry City",
       "type": "incoming",
       "reportedFee": null,
       "credibility": "weakRumour",
-      "outrageousnessScore": 9,
-      "outrageousnessExplanation": "This is a fictional example involving an imaginary league; it is not a real transfer report.",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
       "tags": [
         "Coventry City",
         "Transfer news",
-        "Fictional demo"
+        "sheffield",
+        "united",
+        "target",
+        "january",
+        "move",
+        "coventry"
+      ]
+    },
+    {
+      "id": "e558c300c0ab3aa0",
+      "headline": "Portsmouth must consider transfer swoop for Coventry City man in January following Jayden Meghoma\u2019s injury: Opinion",
+      "summary": "",
+      "sourceName": "The72 \u2014 Coventry City",
+      "url": "https://the72.co.uk/2026/12/05/portsmouth-should-eye-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=portsmouth-should-eye-jake-bidwell-coventry-city-opinion",
+      "sourceId": "the72-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "the72-coventry",
+          "sourceName": "The72 \u2014 Coventry City",
+          "url": "https://the72.co.uk/2026/12/05/portsmouth-should-eye-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=portsmouth-should-eye-jake-bidwell-coventry-city-opinion",
+          "publishedAtUtc": "2026-12-05T07:15:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "The72"
+        }
+      ],
+      "publishedAtUtc": "2026-12-05T07:15:00+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 5,
+      "outrageousnessExplanation": "Score 5/10: headline frames the move as a competitive race or swoop; headline is explicitly speculative or opinion-led. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "portsmouth",
+        "must",
+        "consider",
+        "transfer",
+        "swoop",
+        "coventry"
+      ]
+    },
+    {
+      "id": "ac2f4683cc31509c",
+      "headline": "Birmingham City target 20-year-old striker with Coventry City and Hull City",
+      "summary": "",
+      "sourceName": "The72 \u2014 Coventry City",
+      "url": "https://the72.co.uk/2026/11/28/birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city",
+      "sourceId": "the72-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "the72-coventry",
+          "sourceName": "The72 \u2014 Coventry City",
+          "url": "https://the72.co.uk/2026/11/28/birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city",
+          "publishedAtUtc": "2026-11-28T13:22:57+00:00",
+          "legalRating": "amber",
+          "attributionText": "The72"
+        }
+      ],
+      "publishedAtUtc": "2026-11-28T13:22:57+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "birmingham",
+        "city",
+        "target",
+        "year",
+        "striker",
+        "coventry"
+      ]
+    },
+    {
+      "id": "fc5147b15ce9ac17",
+      "headline": "Everton, Sunderland and Coventry City in \u20AC9m fight for January signing",
+      "summary": "",
+      "sourceName": "Sport Witness \u2014 Coventry City",
+      "url": "https://sportwitness.co.uk/everton-sunderland-and-coventry-city-face-bundesliga-threat-for-e9m-signing-in-january/",
+      "sourceId": "sportwitness-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "sportwitness-coventry",
+          "sourceName": "Sport Witness \u2014 Coventry City",
+          "url": "https://sportwitness.co.uk/everton-sunderland-and-coventry-city-face-bundesliga-threat-for-e9m-signing-in-january/",
+          "publishedAtUtc": "2026-11-18T15:10:19+00:00",
+          "legalRating": "amber",
+          "attributionText": "Sport Witness"
+        }
+      ],
+      "publishedAtUtc": "2026-11-18T15:10:19+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": "\u20AC9m",
+      "credibility": "weakRumour",
+      "outrageousnessScore": 5,
+      "outrageousnessExplanation": "Score 5/10: headline names a specific transfer fee; headline frames the move as a competitive race or swoop. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "everton",
+        "sunderland",
+        "coventry",
+        "city",
+        "fight",
+        "january"
+      ]
+    },
+    {
+      "id": "523ed7643a8342a4",
+      "headline": "Birmingham City man wanted by Coventry City and Ipswich Town",
+      "summary": "",
+      "sourceName": "The72 \u2014 Coventry City",
+      "url": "https://the72.co.uk/2026/11/11/birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town",
+      "sourceId": "the72-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "the72-coventry",
+          "sourceName": "The72 \u2014 Coventry City",
+          "url": "https://the72.co.uk/2026/11/11/birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town",
+          "publishedAtUtc": "2026-11-11T07:35:36+00:00",
+          "legalRating": "amber",
+          "attributionText": "The72"
+        }
+      ],
+      "publishedAtUtc": "2026-11-11T07:35:36+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": null,
+      "type": "other",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "birmingham",
+        "city",
+        "wanted",
+        "coventry",
+        "ipswich",
+        "town"
+      ]
+    },
+    {
+      "id": "618b6cc7e0082df4",
+      "headline": "Derby County need to rekindle transfer pursuit of Coventry City man in January amid injury crisis: Opinion",
+      "summary": "",
+      "sourceName": "The72 \u2014 Coventry City",
+      "url": "https://the72.co.uk/2026/10/20/derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion",
+      "sourceId": "the72-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "the72-coventry",
+          "sourceName": "The72 \u2014 Coventry City",
+          "url": "https://the72.co.uk/2026/10/20/derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion",
+          "publishedAtUtc": "2026-10-20T08:50:57+01:00",
+          "legalRating": "amber",
+          "attributionText": "The72"
+        }
+      ],
+      "publishedAtUtc": "2026-10-20T08:50:57+01:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline is explicitly speculative or opinion-led. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "derby",
+        "county",
+        "need",
+        "rekindle",
+        "transfer",
+        "pursuit"
+      ]
+    },
+    {
+      "id": "36785960f0ade91d",
+      "headline": "Coventry City wanted player in summer \u2013 Manager now delighted transfer didn\u2019t happen",
+      "summary": "",
+      "sourceName": "Sport Witness \u2014 Coventry City",
+      "url": "https://sportwitness.co.uk/coventry-city-wanted-player-in-summer-manager-now-delighted-transfer-didnt-happen/",
+      "sourceId": "sportwitness-coventry",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "sportwitness-coventry",
+          "sourceName": "Sport Witness \u2014 Coventry City",
+          "url": "https://sportwitness.co.uk/coventry-city-wanted-player-in-summer-manager-now-delighted-transfer-didnt-happen/",
+          "publishedAtUtc": "2026-09-28T19:19:05+01:00",
+          "legalRating": "amber",
+          "attributionText": "Sport Witness"
+        }
+      ],
+      "publishedAtUtc": "2026-09-28T19:19:05+01:00",
+      "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": null,
+      "type": "managerCoach",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "coventry",
+        "city",
+        "wanted",
+        "player",
+        "summer",
+        "manager"
       ]
     }
   ]

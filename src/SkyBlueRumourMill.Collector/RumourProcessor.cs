@@ -6,8 +6,8 @@ namespace SkyBlueRumourMill.Collector;
 
 public sealed class RumourProcessor
 {
-    private static readonly Regex FeePattern = new(@"£\s?\d+(?:\.\d+)?\s?(?:m|million|k|thousand)?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex TokenPattern = new(@"[a-z0-9]+", RegexOptions.Compiled);
+    private static readonly Regex FeePattern = new(@"[£€$]\s?\d+(?:\.\d+)?\s?(?:m|million|k|thousand)?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly Regex TokenPattern = new(@"[a-z0-9]+", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly string[] CoventryTerms = ["Coventry City", "Sky Blues", "CCFC"];
     private static readonly string[] TransferTerms =
     [
@@ -89,12 +89,11 @@ public sealed class RumourProcessor
         IEnumerable<FeedItem> incoming,
         DateTimeOffset now)
     {
-        var candidates = incoming
-            .Where(item => IsRelevantHeadline(item))
-            .Select(item => Create(item, now))
-            .Concat(existing
-                .Where(IsRelevantRumour)
-                .OrderByDescending(rumour => rumour.PublishedAtUtc ?? rumour.FirstSeenAtUtc))
+        var candidates = existing
+            .Where(IsRelevantRumour)
+            .Concat(incoming
+                .Where(item => IsRelevantHeadline(item))
+                .Select(item => Create(item, now)))
             .OrderByDescending(rumour => rumour.PublishedAtUtc ?? rumour.FirstSeenAtUtc)
             .ToList();
         var unique = new List<Rumour>();
@@ -176,9 +175,21 @@ public sealed class RumourProcessor
         ContainsAny(headline, CoventryTerms)
         || knownCoventryNames?.Any(name => ContainsWholeTerm(headline, name)) == true;
 
-    public static bool IsTransferHeadline(string headline) =>
-        TransferTerms.Any(term => ContainsWholeTerm(headline, term))
-        || ContainsAny(headline, "in the mix", "set for", "race to sign", "sources say", "understood");
+    public static bool IsTransferHeadline(string headline)
+    {
+        if (ContainsWholeTerm(headline, "loan watch")
+            && !ContainsAny(
+                headline,
+                "transfer", "linked", "target", "interested", "sign", "move", "bid",
+                "offer", "talks", "deal", "swoop", "race", "battle", "approach",
+                "enquiry", "inquiry", "loaned out", "joins"))
+        {
+            return false;
+        }
+
+        return TransferTerms.Any(term => ContainsWholeTerm(headline, term))
+            || ContainsAny(headline, "in the mix", "set for", "race to sign", "sources say", "understood");
+    }
 
     public static string ClassifyCredibility(FeedItem item)
     {
@@ -209,21 +220,37 @@ public sealed class RumourProcessor
     {
         if (credibility == "confirmed")
         {
-            return (1, "Officially confirmed news is scored low; this is not an unverified rumour.");
+            return (1, "Score 1/10: officially confirmed news is scored low; this is not an unverified rumour.");
         }
 
         var text = headline.ToLowerInvariant();
         var score = 3;
         var reasons = new List<string>();
-        if (ContainsAny(text, "record", "world-class", "ballon d'or", "premier league star", "superstar"))
+        if (ContainsAny(text, "record", "world-class", "ballon d'or", "premier league star", "superstar",
+            "shock", "sensational", "stunning", "wild", "surprise", "bizarre", "outlandish"))
         {
             score += 3;
-            reasons.Add("headline uses blockbuster or record-level language");
+            reasons.Add("headline uses sensational or blockbuster language");
         }
         if (ContainsAny(text, "free transfer", "swap deal", "£0", "no fee"))
         {
             score += 2;
             reasons.Add("headline suggests an unusually convenient deal");
+        }
+        if (FeePattern.IsMatch(headline))
+        {
+            score++;
+            reasons.Add("headline names a specific transfer fee");
+        }
+        if (ContainsAny(text, "fight", "battle", "race", "swoop", "bid war"))
+        {
+            score++;
+            reasons.Add("headline frames the move as a competitive race or swoop");
+        }
+        if (ContainsAny(text, "opinion", "must consider", "should eye"))
+        {
+            score++;
+            reasons.Add("headline is explicitly speculative or opinion-led");
         }
         if (ContainsAny(text, "saudi", "la liga", "champions league", "premier league"))
         {
@@ -238,8 +265,8 @@ public sealed class RumourProcessor
 
         score = Math.Clamp(score, 1, 10);
         var explanation = reasons.Count == 0
-            ? "A modest baseline score: the headline contains no obvious blockbuster signals."
-            : $"{string.Join("; ", reasons)}. This score reflects headline language, not whether the report is true.";
+            ? $"Score {score}/10: a modest baseline because the headline contains no obvious sensational signals."
+            : $"Score {score}/10: {string.Join("; ", reasons)}. This reflects headline language, not whether the report is true.";
         return (score, explanation);
     }
 

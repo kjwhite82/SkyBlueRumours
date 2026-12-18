@@ -1,3 +1,120 @@
 {
-  "feeds": {}
+  "feeds": {
+    "the72-coventry": {
+      "eTag": "\u00225dc6a0f410d6765fb34da78b9678b7d3\u0022",
+      "lastModified": "2026-12-18T15:16:34+00:00",
+      "items": [
+        {
+          "headline": "Sheffield United target January move for Coventry City man",
+          "url": "https://the72.co.uk/2026/12/17/sheffield-united-eye-coventry-city-kaine-kesler-hayden/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=sheffield-united-eye-coventry-city-kaine-kesler-hayden",
+          "sourceName": "The72 \u2014 Coventry City",
+          "publishedAtUtc": "2026-12-17T10:14:17+00:00",
+          "searchTerm": null,
+          "sourceId": "the72-coventry",
+          "legalRating": "amber",
+          "attributionText": "The72",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Portsmouth must consider transfer swoop for Coventry City man in January following Jayden Meghoma\u2019s injury: Opinion",
+          "url": "https://the72.co.uk/2026/12/05/portsmouth-should-eye-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=portsmouth-should-eye-jake-bidwell-coventry-city-opinion",
+          "sourceName": "The72 \u2014 Coventry City",
+          "publishedAtUtc": "2026-12-05T07:15:00+00:00",
+          "searchTerm": null,
+          "sourceId": "the72-coventry",
+          "legalRating": "amber",
+          "attributionText": "The72",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Birmingham City target 20-year-old striker with Coventry City and Hull City",
+          "url": "https://the72.co.uk/2026/11/28/birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-eye-rosenborg-amin-chiakha-coventry-city-hull-city",
+          "sourceName": "The72 \u2014 Coventry City",
+          "publishedAtUtc": "2026-11-28T13:22:57+00:00",
+          "searchTerm": null,
+          "sourceId": "the72-coventry",
+          "legalRating": "amber",
+          "attributionText": "The72",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Birmingham City man wanted by Coventry City and Ipswich Town",
+          "url": "https://the72.co.uk/2026/11/11/birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=birmingham-city-phil-neumann-eyed-coventry-city-ipswich-town",
+          "sourceName": "The72 \u2014 Coventry City",
+          "publishedAtUtc": "2026-11-11T07:35:36+00:00",
+          "searchTerm": null,
+          "sourceId": "the72-coventry",
+          "legalRating": "amber",
+          "attributionText": "The72",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Derby County need to rekindle transfer pursuit of Coventry City man in January amid injury crisis: Opinion",
+          "url": "https://the72.co.uk/2026/10/20/derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion",
+          "sourceName": "The72 \u2014 Coventry City",
+          "publishedAtUtc": "2026-10-20T08:50:57+01:00",
+          "searchTerm": null,
+          "sourceId": "the72-coventry",
+          "legalRating": "amber",
+          "attributionText": "The72",
+          "coventryContextVerified": true
+        }
+      ],
+      "lastFetchedAtUtc": "2026-12-18T15:25:03.843855+00:00",
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "lastError": null,
+      "lastItemsReturned": 10,
+      "lastCoventryMatches": 6,
+      "lastTransferMatches": 9
+    },
+    "sportwitness-coventry": {
+      "eTag": "W/\u00224476-662e9fd7d5327\u0022",
+      "lastModified": null,
+      "items": [
+        {
+          "headline": "Everton, Sunderland and Coventry City in \u20AC9m fight for January signing",
+          "url": "https://sportwitness.co.uk/everton-sunderland-and-coventry-city-face-bundesliga-threat-for-e9m-signing-in-january/",
+          "sourceName": "Sport Witness \u2014 Coventry City",
+          "publishedAtUtc": "2026-11-18T15:10:19+00:00",
+          "searchTerm": null,
+          "sourceId": "sportwitness-coventry",
+          "legalRating": "amber",
+          "attributionText": "Sport Witness",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Coventry City wanted player in summer \u2013 Manager now delighted transfer didn\u2019t happen",
+          "url": "https://sportwitness.co.uk/coventry-city-wanted-player-in-summer-manager-now-delighted-transfer-didnt-happen/",
+          "sourceName": "Sport Witness \u2014 Coventry City",
+          "publishedAtUtc": "2026-09-28T19:19:05+01:00",
+          "searchTerm": null,
+          "sourceId": "sportwitness-coventry",
+          "legalRating": "amber",
+          "attributionText": "Sport Witness",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Coventry City Loan Watch: Defender \u2018winning space\u2019 \u2013 Finally getting his chance",
+          "url": "https://sportwitness.co.uk/coventry-city-loan-watch-defender-winning-space-finally-getting-his-chance/",
+          "sourceName": "Sport Witness \u2014 Coventry City",
+          "publishedAtUtc": "2026-09-23T15:35:48+01:00",
+          "searchTerm": null,
+          "sourceId": "sportwitness-coventry",
+          "legalRating": "amber",
+          "attributionText": "Sport Witness",
+          "coventryContextVerified": true
+        }
+      ],
+      "lastFetchedAtUtc": "2026-12-18T15:25:04.0237032+00:00",
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "lastError": null,
+      "lastItemsReturned": 10,
+      "lastCoventryMatches": 5,
+      "lastTransferMatches": 8
+    }
+  }
 }

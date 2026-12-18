@@ -45,6 +45,12 @@ public sealed class FeedCollector(HttpClient httpClient)
                 continue;
             }
 
+            if (source.RssClassification == "rss-no")
+            {
+                diagnostics.Add(ToDiagnostic(source, "blocked-rss-no", cached, "RSS-NO sources are never fetched."));
+                continue;
+            }
+
             if (!source.AutomationAllowed)
             {
                 diagnostics.Add(ToDiagnostic(source, "blocked-by-policy", cached, "Automated access has not been cleared."));
@@ -104,7 +110,9 @@ public sealed class FeedCollector(HttpClient httpClient)
                 result.CacheEntry.ConsecutiveFailures,
                 result.CacheEntry.ConsecutiveEmptyRuns,
                 result.CacheEntry.CooldownUntilUtc,
-                result.Message));
+                result.Message,
+                source.FeedUrl,
+                source.RssClassification));
         }
 
         await JsonDataStore.WriteAsync(cachePath, new FeedCache { Feeds = updatedFeeds }, cancellationToken);
@@ -392,7 +400,9 @@ public sealed class FeedCollector(HttpClient httpClient)
             cache?.ConsecutiveFailures ?? 0,
             cache?.ConsecutiveEmptyRuns ?? 0,
             cache?.CooldownUntilUtc,
-            message ?? cache?.LastError);
+            message ?? cache?.LastError,
+            source.FeedUrl,
+            source.RssClassification);
 
     private static List<FeedItem> ParseReddit(string json, SourceDefinition source)
     {

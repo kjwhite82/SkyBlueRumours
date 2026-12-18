@@ -7,8 +7,8 @@ using SkyBlueRumourMill.Collector;
 var tests = new (string Name, Func<Task> Run)[]
 {
     ("parses saved RSS and Atom fixtures and filters transfer headlines", ParseFeeds),
-    ("loads source registry and enforces legal kill switches", SourceConfiguration),
-    ("accepts cleared AMBER sources without rating-based filtering", AcceptsClearedAmber),
+    ("loads enabled RSS sources and enforces RSS-NO kill switches", SourceConfiguration),
+    ("accepts RSS-CAUTION sources without legal-rating filtering", AcceptsClearedAmber),
     ("parses Reddit title metadata without post body or author data", ParsesRedditMetadata),
     ("fetches enabled sources once and honors the 30-minute interval", CollectsEnabledSourceOnce),
     ("continues after blocked, broken and slow sources", HandlesSourceFailures),
@@ -61,6 +61,14 @@ static Task ParseFeeds()
     Assert(RumourProcessor.IsRelevantHeadline("CCFC are keeping tabs on a midfielder"), "CCFC monitoring should be included.");
     Assert(RumourProcessor.IsRelevantHeadline("Frank Lampard approaches a target", ["Frank Lampard"]), "Verified Coventry coach aliases should be included.");
     Assert(!RumourProcessor.IsRelevantHeadline("Coventry City injury update"), "Injury-only news should be excluded.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Coventry City Loan Watch: defender finally getting his chance"),
+        "A general loan-development feature without transfer intent should be excluded.");
+
+    var taggedRumour = new RumourProcessor().Create(
+        new FeedItem("Sheffield United target a Coventry City defender", "https://fixture.example/story", "Fixture", DateTimeOffset.UtcNow),
+        DateTimeOffset.UtcNow);
+    Assert(taggedRumour.Tags.Contains("sheffield", StringComparer.Ordinal),
+        "Headline tags should retain the full token when the headline uses uppercase letters.");
 
     const string atom = """
         <feed xmlns="http://www.w3.org/2005/Atom"><entry>
@@ -80,10 +88,10 @@ static Task ParseFeeds()
 static async Task SourceConfiguration()
 {
     var registry = await SourceRegistry.LoadAsync(Path.Combine(AppContext.BaseDirectory, "sources.json"));
-    Assert(registry.Sources.Count == 4, "Expected all discovered candidate sources in the registry.");
+    Assert(registry.Sources.Count == 2, "Expected the two verified publisher RSS sources in the registry.");
     Assert(registry.Sources.All(source => source.LegalRating is "green" or "amber" or "red"), "Every source needs a known legal rating.");
-    Assert(registry.Sources.All(source => !source.Enabled), "No candidate with unresolved restrictions may be enabled.");
-    Assert(registry.Sources.All(source => source.LegalRating != "red" || !source.Enabled), "RED sources must never be enabled.");
+    Assert(registry.Sources.All(source => source.Enabled), "Both verified RSS sources should be enabled.");
+    Assert(registry.Sources.All(source => source.RssClassification is "rss-ok" or "rss-caution"), "Enabled sources need an allowed RSS classification.");
 
     var disabledAmber = CreateSource("amber-off", enabled: false, legalRating: "amber", automationAllowed: false);
     using var handler = new StubHandler((_, _) => throw new InvalidOperationException("Disabled AMBER source must not be fetched."));
@@ -91,14 +99,27 @@ static async Task SourceConfiguration()
     var result = await CollectWith([disabledAmber], client);
     Assert(result.Items.Count == 0 && handler.RequestCount == 0, "The AMBER kill switch should prevent network access.");
 
-    var enabledRed = CreateSource("red-on", enabled: true, legalRating: "red", automationAllowed: true);
-    var invalid = new SourceRegistry { Sources = [enabledRed] };
+    var enabledRssNo = CreateSource("rss-no-on", enabled: true, legalRating: "green", automationAllowed: true)
+        with { RssClassification = "rss-no" };
+    var invalid = new SourceRegistry { Sources = [enabledRssNo] };
     AssertThrows<InvalidDataException>(invalid.Validate);
     using var redHandler = new StubHandler((_, _) =>
         Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)));
     using var redClient = new HttpClient(redHandler);
-    await AssertThrowsAsync<InvalidDataException>(() => CollectWith([enabledRed], redClient));
-    Assert(redHandler.RequestCount == 0, "Invalid RED configuration must be rejected before any request.");
+    await AssertThrowsAsync<InvalidDataException>(() => CollectWith([enabledRssNo], redClient));
+    Assert(redHandler.RequestCount == 0, "Invalid RSS-NO configuration must be rejected before any request.");
+
+    var redLegalRating = CreateSource("red-rating-metadata", enabled: true, legalRating: "red", automationAllowed: true)
+        with { RssClassification = "rss-ok" };
+    using var metadataHandler = new StubHandler((_, _) =>
+        Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(File.ReadAllText(Fixture("rumours.rss")), Encoding.UTF8, "application/rss+xml")
+        }));
+    using var metadataClient = new HttpClient(metadataHandler);
+    var collected = await CollectWith([redLegalRating], metadataClient);
+    Assert(metadataHandler.RequestCount == 1 && collected.Items.Count == 1,
+        "Legacy legalRating metadata must not exclude an RSS-OK source.");
 }
 
 static async Task AcceptsClearedAmber()
@@ -119,6 +140,10 @@ static async Task AcceptsClearedAmber()
     Assert(result.Items.Count == 1, "A cleared AMBER source should be included; rating alone must not exclude it.");
     Assert(result.Items[0].LegalRating == "amber", "The legal rating should remain available for display.");
     Assert(result.Diagnostics.Single().Included == 1, "Diagnostics should report the final included count.");
+    Assert(result.Diagnostics.Single().RssClassification == "rss-caution",
+        "RSS classification should appear in source diagnostics.");
+    Assert(result.Diagnostics.Single().FeedUrl == source.FeedUrl,
+        "The feed URL should appear in source diagnostics.");
 }
 
 static async Task ParsesRedditMetadata()
@@ -345,8 +370,8 @@ static async Task DiscoversCandidates()
                     CreateCandidate("existing", "duplicate.example"),
                     "Reviewed fixture licence."),
                 new SourceDiscoveryCandidate(
-                    CreateCandidate("valid-new", "valid.example"),
-                    "Reviewed fixture licence."),
+                    CreateCandidate("valid-new", "valid.example", legalRating: "amber") with { TermsUrl = null },
+                    "Public feed path and RSS evidence reviewed."),
                 new SourceDiscoveryCandidate(
                     CreateCandidate("broken-new", "broken.example"),
                     "Reviewed fixture licence."),
@@ -369,7 +394,9 @@ static async Task DiscoversCandidates()
         var savedRegistry = await SourceRegistry.LoadAsync(sourcesPath);
         Assert(savedRegistry.Sources.Count == 2, "Only the unique valid candidate should be added.");
         Assert(savedRegistry.Sources.Single(source => source.Id == "valid-new").Enabled,
-            "A reviewed, valid and recent candidate should be enabled.");
+            "A reviewed, valid and recent RSS-CAUTION candidate should be enabled without a terms URL.");
+        Assert(savedRegistry.Sources.Single(source => source.Id == "valid-new").RssClassification == "rss-caution",
+            "The RSS-CAUTION classification should be preserved.");
         Assert(handler.RequestCount == 3, "Duplicate and RED candidates must be rejected before fetching.");
         Assert(report.Decisions.Any(decision => decision.Contains("duplicate", StringComparison.OrdinalIgnoreCase)),
             "Duplicate decisions should be logged.");
@@ -464,6 +491,18 @@ static Task Deduplicates()
     Assert(merged[0].FirstSeenAtUtc == first.FirstSeenAtUtc, "First-seen date must survive a duplicate refresh.");
     Assert(merged[0].Sources.Count == 2, "Different publishers reporting the same rumour should remain linked.");
     Assert(merged[0].Summary.Length == 0, "The collector must not generate summaries from source content.");
+
+    var sameDatePrior = processor.Create(
+        new FeedItem("Coventry City linked with a midfielder", "https://example.org/refreshed", "Example", now),
+        now);
+    var refreshed = processor.MergeAndArchive(
+        [sameDatePrior],
+        [new FeedItem("Coventry City in €9m fight for a January signing", sameDatePrior.Url, "Example", now)],
+        now);
+    Assert(refreshed.Single().Headline.Contains("€9m fight", StringComparison.Ordinal),
+        "A refreshed feed headline should replace an archived duplicate with the same publication date.");
+    Assert(refreshed.Single().OutrageousnessScore > sameDatePrior.OutrageousnessScore,
+        "Refreshed duplicate metadata should receive the current scoring rules.");
     return Task.CompletedTask;
 }
 
@@ -495,9 +534,12 @@ static Task ScoresOutrageousness()
 {
     var calm = RumourProcessor.ScoreOutrageousness("Coventry City linked with a midfielder", "incoming", "weakRumour");
     var wild = RumourProcessor.ScoreOutrageousness("Coventry target world-class Premier League superstar on free transfer", "incoming", "weakRumour");
+    var transferBattle = RumourProcessor.ScoreOutrageousness("Coventry City in €9m fight for January signing", "incoming", "weakRumour");
     var confirmed = RumourProcessor.ScoreOutrageousness("Signing announced", "confirmedSigning", "confirmed");
     Assert(calm.Score < wild.Score, "Blockbuster language should score higher.");
     Assert(wild.Score <= 10 && wild.Explanation.Contains("headline", StringComparison.Ordinal), "Score should be bounded and explained.");
+    Assert(transferBattle.Score > calm.Score && transferBattle.Explanation.Contains("specific transfer fee", StringComparison.Ordinal),
+        "Specific fees and transfer battles should increase and explain outrageousness.");
     Assert(confirmed.Score == 1, "Confirmed news should have the lowest outrageousness.");
     return Task.CompletedTask;
 }
@@ -586,6 +628,9 @@ static SourceDefinition CreateSource(
         Type = type,
         Enabled = enabled,
         LegalRating = legalRating,
+        RssClassification = type is "rss" or "atom"
+            ? legalRating == "amber" ? "rss-caution" : legalRating == "red" ? "rss-no" : "rss-ok"
+            : "rss-ok",
         AutomationAllowed = automationAllowed,
         RobotsAllowed = true,
         PublicMetadataUseApproved = automationAllowed,

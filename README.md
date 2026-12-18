@@ -13,24 +13,20 @@ A free, static website for Coventry City transfer links. It publishes only sourc
 
 ## Architecture
 
-- `src/SkyBlueRumourMill.Collector`: package-free .NET 8 console application. Reads `collector/sources.json`, skips disabled or uncleared sources, parses allowed metadata, deduplicates and groups matching headlines, applies source attribution, and generates static JSON. It never fetches RED sources.
+- `src/SkyBlueRumourMill.Collector`: package-free .NET 8 console application. Reads enabled RSS/Atom feeds in `collector/sources.json`, parses headline/link/date metadata, filters Coventry transfer gossip, deduplicates and groups reports, applies attribution, and generates static JSON.
 - `site`: plain HTML, CSS, JavaScript, sample data, and PWA assets. It has no runtime API or secret requirements.
 - `tests/SkyBlueRumourMill.Tests`: package-free automated test harness for feed parsing, deduplication, classification, scoring, and JSON output.
 - `.github/workflows/ci.yml`: builds and tests pushes and pull requests.
 - `.github/workflows/daily-collection.yml`: runs every 30 minutes or on manual dispatch, collects, commits changed data/cache/diagnostics, and deploys the site in the same workflow run.
-- `.github/workflows/source-discovery.yml`: runs daily at 07:00 UTC or on manual dispatch, validates manually reviewed source candidates, logs decisions, and commits approved changes.
+- `.github/workflows/source-discovery.yml`: runs daily at 07:00 UTC or on manual dispatch, validates reviewed RSS candidates and source health, logs decisions, and commits approved changes.
 
 ### Rumour sources
 
-See [`docs/sources.md`](docs/sources.md) for checked feed/API endpoints, legal ratings, terms and robots evidence, and source scores. [`collector/sources.json`](collector/sources.json) is the runtime registry: `enabled: false` is the immediate kill switch, and both `automationAllowed` and `robotsAllowed` must be true before a source can be fetched.
+See [`docs/sources.md`](docs/sources.md) for the feed inventory, current endpoint checks, RSS classification, terms/robots evidence, and discovery scores. [`collector/sources.json`](collector/sources.json) is the runtime registry. It currently has **2 enabled RSS-CAUTION feeds** (The72 and Sport Witness). Both are enabled for the personal project under the requested cautious model and publish only headline, source, date and a prominent original link. They require no key, account or payment. No article text, feed excerpts or images are used.
 
-**Current status:** no source is cleared for automated public display, so there are **0 enabled sources and 0 real live rumours**. All four registered AMBER candidates remain disabled: BBC Sport because selecting metadata from its feed was not cleared; Reddit until an authorized app, permitted use, and deletion safeguards are confirmed; Bluesky because the public search endpoint returned HTTP 403; and X because access requires a developer token and paid reads, and compliant display permission is unresolved. RED sources are not enabled or fetched. The legal rating is retained as audit information; activation additionally requires explicit metadata-use approval, robots/access clearance, and the per-source `enabled` switch.
+The `rssClassification` field is the fetch policy: RSS-NO is never fetched, while RSS-OK and RSS-CAUTION may be enabled. `legalRating` is retained as audit information and does not exclude a source. Set `enabled: false` for an immediate per-source kill switch. Recheck the terms and robots evidence in [`docs/sources.md`](docs/sources.md) before adding or re-enabling a feed.
 
-**Rejected RED sources:** Google News RSS is restricted to personal, non-commercial feed readers; Coventry Live, TEAMtalk, Football League World, Transfermarkt, and DragonFootball prohibit or do not authorize automated extraction/republication; Sky Blues Talk returned 403 and grants no downstream rights to user posts; and the All Things Sky Blue and Sky Blue Fans TV YouTube Atom feeds are disallowed by YouTube’s robots rules. The full evidence and additional AMBER/manual-only leads are in [`docs/sources.md`](docs/sources.md).
-
-The source-discovery workflow is configured for **manual candidate review** (no search API/key was selected). It validates candidates entered in `collector/discovery-candidates.json`; it does not crawl search-engine pages or guess legal permission. Use the search phrases in that file when researching a candidate, record checked terms/evidence, and add only machine-readable endpoints with explicit public metadata permission. The daily job caps additions at three and requires RSS/Atom data, recent relevant items, unique IDs/endpoints, and explicit access/use clearance. It records checks from the 30-minute collector and disables a source only after repeated failures or prolonged irrelevant results. CI uses saved fixtures and makes no network requests.
-
-Store credentials in GitHub Actions secrets (never in JSON); retain each source's attribution, metadata, rate-limit, cache and retention rules. A RED source with explicit restrictions must remain disabled; a rating alone does not grant permission.
+**Daily discovery limitation:** the workflow checks human-reviewed feed candidates in `collector/discovery-candidates.json` and source health from the collection diagnostics. No licensed general web-search API is configured; the workflow does not scrape search pages or use Google/Bing News RSS, whose feed terms do not allow this use. Add a newly researched candidate with its RSS URL and evidence to the candidate file; the daily validator will test it, reject duplicates/broken/stale/irrelevant feeds, and add eligible candidates (maximum three per run). CI uses fixtures and never contacts the network.
 
 ## Run locally on Windows
 
@@ -55,7 +51,7 @@ Run the collector manually from the repository root:
 dotnet run --project src\SkyBlueRumourMill.Collector\SkyBlueRumourMill.Collector.csproj -- collect --sources collector\sources.json
 ```
 
-It reads `collector\sources.json`, updates `site\data\rumours.json`, `site\data\feed-cache.json`, and `collector\source-diagnostics.json`. Empty runs preserve the last good data; with no saved live stories, it writes visibly fictional fallback examples. The current registry makes no source requests. Optional paths include `--sources`, `--output`, `--cache`, `--diagnostics`, and `--samples`.
+It reads enabled sources from `collector\sources.json`, updates `site\data\rumours.json`, `site\data\feed-cache.json`, and `collector\source-diagnostics.json`. Empty runs preserve the last good data; with no saved live stories, it writes visibly fictional fallback examples. Each enabled feed is fetched at most once per 30-minute interval; HTTP 429 and `Retry-After` trigger cooldowns. Optional paths include `--sources`, `--output`, `--cache`, `--diagnostics`, and `--samples`.
 
 Run daily candidate validation manually:
 
@@ -63,7 +59,7 @@ Run daily candidate validation manually:
 dotnet run --project src\SkyBlueRumourMill.Collector\SkyBlueRumourMill.Collector.csproj -- discover-sources --sources collector\sources.json --candidates collector\discovery-candidates.json --diagnostics collector\source-discovery-report.json --docs docs\sources.md --cache site\data\feed-cache.json
 ```
 
-In the current manual mode this checks only reviewed candidate entries; it does not search the web automatically. It never follows blocked endpoints or tries alternate routes.
+This validates only reviewed candidates; it does not search the web automatically. It never follows blocked endpoints or tries alternate routes. To add a source, enter its exact feed URL, RSS classification, attribution, metadata-only fields and checked evidence in `collector/discovery-candidates.json`; do not add an endpoint that returned a block or requires bypassing access controls.
 
 ## Publish for free with GitHub Pages
 
@@ -85,11 +81,11 @@ GitHub Pages hosting itself needs no Azure resource, API key, card, or paid serv
 
 ## Add or disable a rumour source
 
-1. Review current terms, feed/API conditions, robots rules, attribution, rate limits, display/deletion obligations, and commercial-use limits. A public endpoint or permissive robots file is not a reuse licence. Record evidence and a check date in `docs/sources.md`.
-2. Add the source to `collector/sources.json` with its exact endpoint, `legalRating`, `termsUrl`, `lastChecked`, `allowedFields`, restrictions, attribution, credential environment variable (if needed), cache and retention policy.
-3. Keep `enabled: false` until public metadata use, automation, and robots/access are cleared. `legalRating` is recorded but does not substitute for those explicit gates. Setting `enabled: false` disables fetching immediately. Sources with prohibitive RED terms must not be enabled.
-4. Add saved-feed/API fixtures and offline tests before enabling a new parser. Do not put live network tests in CI. Keep API credentials in environment variables or repository secrets, not in source files.
-5. Publish only permitted headline/title, source, date and canonical link; no article bodies or unapproved descriptions. Label every item **unverified rumour** and link prominently to the original.
+1. Prefer a publisher's public RSS/Atom endpoint. Review its terms, `robots.txt`, attribution, update cadence and metadata fields; record the exact evidence and check date in `docs/sources.md`.
+2. Set `rssClassification` to `rss-ok` or `rss-caution`. Caution feeds must use only headline, source, date and original link—no excerpt or image. Do not include RSS-NO feeds.
+3. Keep `enabled: true` only while the endpoint remains accessible without bypassing a login, paywall, CAPTCHA or bot block. Set `enabled: false` to disable it immediately. `legalRating` is retained as information, not an eligibility gate.
+4. Add saved feed fixtures and offline tests when changing parsing/filter behavior. CI must not make live network requests.
+5. Label every item **unverified rumour** and link prominently to the original. Never copy article bodies or private-life gossip.
 
 ## Classification and scoring
 
@@ -101,7 +97,7 @@ GitHub Pages hosting itself needs no Azure resource, API key, card, or paid serv
 
 ## Known limitations
 
-- No sources are currently enabled because no candidate passed the legal and access gates; the generated public dataset will therefore contain no live rumours until permission or authorized access is established.
+- The two enabled feeds are RSS-CAUTION and metadata-only. Their public availability is not a blanket republication licence; disable them if terms or access conditions change.
 - Player names/current clubs/fees are not inferred from article text. They are populated only when dependable metadata is available; current version intentionally avoids reading full publisher articles.
 - Credibility and rumour type use transparent keyword/source heuristics. A human should check the linked article, and official status should be independently verified.
 - The outrageousness measure is subjective and intentionally for entertainment.

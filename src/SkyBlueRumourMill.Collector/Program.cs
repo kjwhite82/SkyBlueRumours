@@ -23,12 +23,19 @@ try
                     && source.AutomationAllowed
                     && source.RobotsAllowed
                     && source.PublicMetadataUseApproved
-                    && source.LegalRating != "red"
+                    && source.RssClassification != "rss-no"
                     && source.RetentionDays > 0)
                 .Select(source => source.Id)
                 .ToHashSet(StringComparer.Ordinal);
             var includedItems = result.Items
                 .Where(item => eligibleSourceIds.Contains(item.SourceId))
+                .Where(item => RumourProcessor.IsRelevantHeadline(item, registry.CoventryPlayerCoachAliases))
+                .ToList();
+            var diagnostics = result.Diagnostics
+                .Select(diagnostic => diagnostic with
+                {
+                    Included = includedItems.Count(item => item.SourceId == diagnostic.SourceId)
+                })
                 .ToList();
             var now = DateTimeOffset.UtcNow;
             var document = await new RumourDataUpdater().UpdateAsync(
@@ -41,12 +48,13 @@ try
                 new CollectionDiagnosticsDocument
                 {
                     LastRunAtUtc = now,
-                    Sources = result.Diagnostics
+                    Sources = diagnostics
                 });
-            foreach (var diagnostic in result.Diagnostics)
+            foreach (var diagnostic in diagnostics)
             {
                 Console.WriteLine(
                     $"SOURCE {diagnostic.SourceName}: enabled={diagnostic.Enabled}; status={diagnostic.Status}; "
+                    + $"feed={diagnostic.FeedUrl ?? "none"}; classification={diagnostic.RssClassification ?? "unknown"}; "
                     + $"returned={diagnostic.ItemsReturned}; Coventry={diagnostic.CoventryMatches}; "
                     + $"transfer={diagnostic.TransferMatches}; included={diagnostic.Included}; "
                     + $"failures={diagnostic.ConsecutiveFailures}; empty={diagnostic.ConsecutiveEmptyRuns}; "
@@ -54,8 +62,8 @@ try
                     + $"message={diagnostic.Message ?? "none"}");
             }
             Console.WriteLine(
-                $"Collected {result.SuccessfulFeeds} source(s), {result.FailedFeeds} failed; "
-                + $"received {includedItems.Count} matching item(s), retained {document.Rumours.Count} rumour(s) "
+                $"Fetched {result.SuccessfulFeeds} feed(s); {result.FailedFeeds} fetch(es) failed; "
+                + $"processed {includedItems.Count} matching item(s), retained {document.Rumours.Count} rumour(s) "
                 + $"({(document.IsSampleData ? "fictional sample fallback" : document.IsStaleData ? "stale-data fallback" : "live data")}); "
                 + $"wrote {Path.GetFullPath(outputPath)}.");
             break;
@@ -91,8 +99,8 @@ try
         case "--help":
         case "-h":
             Console.WriteLine("Sky Blue Rumour Mill collector");
-            Console.WriteLine("  collect [--sources path] [--output path] [--cache path] [--diagnostics path] [--samples path]  Fetch cleared sources and preserve the last good data");
-            Console.WriteLine("  discover-sources [--sources path] [--candidates path] [--diagnostics path]  Validate pre-reviewed feed candidates");
+            Console.WriteLine("  collect [--sources path] [--output path] [--cache path] [--diagnostics path] [--samples path]  Fetch enabled RSS feeds and preserve the last good data");
+            Console.WriteLine("  discover-sources [--sources path] [--candidates path] [--diagnostics path]  Validate reviewed RSS candidates and source health");
             Console.WriteLine("  preview                                  Serve the site at http://localhost:5088");
             break;
         default:
