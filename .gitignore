@@ -1,7 +1,24 @@
 **/bin/
 **/obj/
+TestResults/
 .vs/
 .vscode/
 *.user
 *.suo
 *.tmp
+
+# Local credentials and provider keys; never commit these files.
+.env
+.env.*
+!.env.example
+*.local
+*.secrets
+secrets.json
+credentials.json
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+*.tfstate

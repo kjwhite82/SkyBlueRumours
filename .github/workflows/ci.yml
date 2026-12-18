@@ -22,5 +22,7 @@ jobs:
         run: dotnet build SkyBlueRumourMill.sln --configuration Release
       - name: Run automated tests
         run: dotnet run --project tests/SkyBlueRumourMill.Tests/SkyBlueRumourMill.Tests.csproj --configuration Release --no-build
-      - name: Validate sample data JSON
+      - name: Validate source registry and generated data JSON
+        run: python -m json.tool collector/sources.json > /dev/null
+      - name: Validate generated data JSON
         run: python -m json.tool site/data/rumours.json > /dev/null

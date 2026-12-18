@@ -5,21 +5,20 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  collect-and-deploy:
+  collect:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      page_url: ${{ steps.configure-pages.outputs.page_url }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -36,14 +35,26 @@ jobs:
           git add site/data/rumours.json site/data/feed-cache.json
           if ! git diff --cached --quiet; then
             git commit -m "Update daily Coventry City rumour data"
+            # GITHUB_TOKEN pushes do not trigger another workflow run.
             git push
           fi
       - name: Configure GitHub Pages
+        id: configure-pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ needs.collect.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        id: deployment
         uses: actions/deploy-pages@v4

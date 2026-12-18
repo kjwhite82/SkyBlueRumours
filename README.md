@@ -48,7 +48,7 @@ dotnet run --project tests\SkyBlueRumourMill.Tests\SkyBlueRumourMill.Tests.cspro
 Run the collector manually from the repository root:
 
 ```powershell
-dotnet run --project src\SkyBlueRumourMill.Collector\SkyBlueRumourMill.Collector.csproj -- collect
+dotnet run --project src\SkyBlueRumourMill.Collector\SkyBlueRumourMill.Collector.csproj -- collect --sources collector\sources.json
 ```
 
 It reads `collector\sources.json` and updates `site\data\rumours.json` and `site\data\feed-cache.json`. Optional paths can be supplied as `--sources path`, `--output path` and `--cache path`. With the current disabled registry, it makes no source requests and removes old data gathered through unapproved sources. An enabled source may require network access or an authorized secret as documented in its registry entry.
@@ -57,11 +57,16 @@ It reads `collector\sources.json` and updates `site\data\rumours.json` and `site
 
 GitHub Pages is the recommended host: it serves this static site free for public repositories and needs no card or hosting secret.
 
-1. Create a **public GitHub repository** and push this project to its `main` branch.
-2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Open **Settings → Actions → General → Workflow permissions**. Allow the workflow to write repository contents (the daily workflow also declares `contents: write` in its YAML).
-4. Open **Actions**, enable workflows if prompted, select **Daily collection and GitHub Pages deployment**, and choose **Run workflow**. The run updates the data/cache and publishes the `site` folder. GitHub shows the Pages URL in the run summary/environment.
-5. The collection/deployment workflow runs daily at 06:00 UTC; use **Run workflow** for a manual run. Each page load fetches the latest published JSON but does not start a collector run. CI runs automatically for pushes to `main` and pull requests.
+For a public project repository named `OWNER/REPOSITORY`, the expected URL is `https://OWNER.github.io/REPOSITORY/`. A user or organization site repository named `OWNER.github.io` is served at `https://OWNER.github.io/`.
+
+After pushing the project to the repository's `main` branch:
+
+1. Open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+2. Open **Settings → Actions → General → Workflow permissions**. Select **Read and write permissions** so the collection job can commit updated JSON. The workflow grants `contents: write` only to that job; it does not request permission to create pull requests.
+3. Open **Actions**, enable workflows if prompted, select **Daily collection and GitHub Pages deployment**, and choose **Run workflow**. The workflow collects from eligible enabled sources, commits changed data/cache files, and deploys the `site` folder. Check the deployment URL under **Settings → Pages** or in the workflow run's `github-pages` environment.
+4. The workflow also runs daily at 06:00 UTC. Its `GITHUB_TOKEN` data commit does not trigger another workflow run, preventing a push loop. CI runs separately for pushes to `main` and pull requests.
+
+Each page load reads the latest published JSON but does not start a collector run. The current source registry has no cleared, enabled sources, so collection succeeds without outbound source-feed requests and publishes an empty live-rumour list until an eligible source is enabled.
 
 GitHub Pages hosting itself needs no Azure resource, API key, card, or paid service. A source may require an authorized API credential or paid access before it can be enabled. GitHub Pages availability and usage limits are governed by GitHub's current plan/terms.
 
