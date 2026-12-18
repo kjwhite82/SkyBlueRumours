@@ -152,6 +152,17 @@ public sealed class FeedCollector(HttpClient httpClient)
                 continue;
             }
 
+            var publisherName = feed.SourceId == "google-news-coventry-transfer"
+                ? ChildValue(entry, "source")
+                : null;
+            var bingOriginalUrl = feed.SourceId == "bing-news-coventry-transfer"
+                ? TryGetBingOriginalUrl(uri)
+                : null;
+            if (bingOriginalUrl is not null)
+            {
+                uri = bingOriginalUrl;
+            }
+
             var dateValue = ChildValue(entry, "pubDate")
                 ?? ChildValue(entry, "published")
                 ?? ChildValue(entry, "updated")
@@ -167,7 +178,11 @@ public sealed class FeedCollector(HttpClient httpClient)
             parsed.Add(new FeedItem(
                 headline,
                 uri.ToString(),
-                feed.Name,
+                !string.IsNullOrWhiteSpace(publisherName)
+                    ? WebUtility.HtmlDecode(publisherName.Trim())
+                    : bingOriginalUrl is not null
+                        ? $"{feed.Name} ({DisplayHost(bingOriginalUrl)})"
+                        : feed.Name,
                 publishedAt,
                 feed.SearchTerm,
                 feed.SourceId,
@@ -178,6 +193,41 @@ public sealed class FeedCollector(HttpClient httpClient)
 
         return parsed;
     }
+
+    private static Uri? TryGetBingOriginalUrl(Uri uri)
+    {
+        if (!uri.Host.Equals("www.bing.com", StringComparison.OrdinalIgnoreCase)
+            || !uri.AbsolutePath.Equals("/news/apiclick.aspx", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        foreach (var parameter in uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = parameter.Split('=', 2);
+            if (parts.Length != 2
+                || !Uri.UnescapeDataString(parts[0]).Equals("url", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var value = Uri.UnescapeDataString(parts[1].Replace('+', ' '));
+            if (Uri.TryCreate(value, UriKind.Absolute, out var originalUrl)
+                && originalUrl.Scheme == Uri.UriSchemeHttps
+                && !originalUrl.IdnHost.Equals("bing.com", StringComparison.OrdinalIgnoreCase)
+                && !originalUrl.IdnHost.EndsWith(".bing.com", StringComparison.OrdinalIgnoreCase))
+            {
+                return originalUrl;
+            }
+        }
+
+        return null;
+    }
+
+    private static string DisplayHost(Uri uri) =>
+        uri.IdnHost.StartsWith("www.", StringComparison.OrdinalIgnoreCase)
+            ? uri.IdnHost[4..]
+            : uri.IdnHost;
 
     private async Task<FetchResult> FetchAsync(
         SourceDefinition source,

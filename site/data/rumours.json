@@ -1,10 +1,213 @@
 {
-  "lastUpdatedUtc": "2026-12-18T15:29:05.3577575+00:00",
-  "lastAttemptedAtUtc": "2026-12-18T15:29:05.3577575+00:00",
+  "lastUpdatedUtc": "2026-12-18T15:54:12.4623626+00:00",
+  "lastAttemptedAtUtc": "2026-12-18T15:54:12.4623626+00:00",
   "isSampleData": false,
   "isStaleData": false,
   "fallbackMessage": null,
   "rumours": [
+    {
+      "id": "7a1b4cd996b318db",
+      "headline": "Mount, Hudson-Odoi, Bassette - our take on Coventry City transfer talk - Coventry Telegraph",
+      "summary": "",
+      "sourceName": "Coventry Telegraph",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUy1KTTNpUDBnUjM4RXJLbVlCUm4zbkhhNHE2eVpuODh2cWp2MF9ibExGMk5lT0dNV09qSk9Kdk9RMGx0RGV0N0I4WVUwWWoyakNzdEZGcG43LXRybEM2UURZQVVHbzByd1QtZ3JaekE3Ml9nS2lldTFZazBLWmxMLThrc1Q0NEpJRE5hNWhULUY5TnBoWXZzc245UlMxVnlXQ2tUWWdn0gGrAUFVX3lxTFBtNklvUVhvbGo5di0ybHR6OG14c1BlSVBYVUFpX0lrUmUzTFpFV2txYS1XcXMyRFpHckM3a0VyMXVldWsyVi10dVl5bU94M3FWUU0wR2twVlVFbUVSeXlHUUw3Z3dTN0xuaW1xMFFJTTRvdUpEekF1MDVuMm95VGgzTnAxRl9mRnhRYXI1TzlPalZCRlM1djdtUEVSMHp0QXJlNzJlVWl1UzBLbw?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Coventry Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUy1KTTNpUDBnUjM4RXJLbVlCUm4zbkhhNHE2eVpuODh2cWp2MF9ibExGMk5lT0dNV09qSk9Kdk9RMGx0RGV0N0I4WVUwWWoyakNzdEZGcG43LXRybEM2UURZQVVHbzByd1QtZ3JaekE3Ml9nS2lldTFZazBLWmxMLThrc1Q0NEpJRE5hNWhULUY5TnBoWXZzc245UlMxVnlXQ2tUWWdn0gGrAUFVX3lxTFBtNklvUVhvbGo5di0ybHR6OG14c1BlSVBYVUFpX0lrUmUzTFpFV2txYS1XcXMyRFpHckM3a0VyMXVldWsyVi10dVl5bU94M3FWUU0wR2twVlVFbUVSeXlHUUw3Z3dTN0xuaW1xMFFJTTRvdUpEekF1MDVuMm95VGgzTnAxRl9mRnhRYXI1TzlPalZCRlM1djdtUEVSMHp0QXJlNzJlVWl1UzBLbw?oc=5",
+          "publishedAtUtc": "2026-12-18T11:11:58+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-18T11:11:58+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "reputableReport",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "mount",
+        "hudson",
+        "odoi",
+        "bassette",
+        "take",
+        "coventry"
+      ]
+    },
+    {
+      "id": "f9f0d76199964112",
+      "headline": "Coventry City transfer news: Sky Blues, Fulham \u0027in the mix\u0027 for in-demand 19-year-old - Sports Mole",
+      "summary": "",
+      "sourceName": "Sports Mole",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa3lyem9sbWJtZUtIOEV2RlZzSmotRldOSzNtQ3AzamVTYmphRmxYWmstSng5c18tWkNhTGdRTWFHRXdBUHNxWmVCb3AtMnJsalVEempkSkMyaWtERDhDWWhibkRHd0N5WFhlT2VlUmFEaUc3N0xSMnhOb2l4OVQ1RUE0R1lLYkJtSU9fX0FSX2h1cTBqblJsRzFxSGhwbldHV3lYYlJZanRCZkswNDc5MHFwWnplcU1MZ2xMUHk5N0R5VTRDSU0xQ0FiWGlMZV8t?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Sports Mole",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa3lyem9sbWJtZUtIOEV2RlZzSmotRldOSzNtQ3AzamVTYmphRmxYWmstSng5c18tWkNhTGdRTWFHRXdBUHNxWmVCb3AtMnJsalVEempkSkMyaWtERDhDWWhibkRHd0N5WFhlT2VlUmFEaUc3N0xSMnhOb2l4OVQ1RUE0R1lLYkJtSU9fX0FSX2h1cTBqblJsRzFxSGhwbldHV3lYYlJZanRCZkswNDc5MHFwWnplcU1MZ2xMUHk5N0R5VTRDSU0xQ0FiWGlMZV8t?oc=5",
+          "publishedAtUtc": "2026-12-18T10:03:50+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-18T10:03:50+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "coventry",
+        "city",
+        "transfer",
+        "news",
+        "blues",
+        "fulham"
+      ]
+    },
+    {
+      "id": "b89a5501a0a04939",
+      "headline": "Leeds United set sights on signing Coventry City star as January sale stance emerges - MOT Leeds News",
+      "summary": "",
+      "sourceName": "MOT Leeds News",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUVNBbUhKNW9jWGpRcEhpbkFSVWJ0NXZwMVBCM3NQYzdzQ1g5czVDT0ZrbGQ5anYwSTA4VEpibk9zVjZITjF1YnpaVWlianNyQ1JZaXpkU1NRcENIV2h6OURBZTZyR3lWQWNYa3lPY21IX2t3cmt3V3duYzdDVWxVY0NtUWNyRHFFWmVSRFh4Ykt2Z21aUDNZN3ZSQXpIRFhlZFd3ZXZlcDdrdlVhYnZxd3JzV3Qtdw?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "MOT Leeds News",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUVNBbUhKNW9jWGpRcEhpbkFSVWJ0NXZwMVBCM3NQYzdzQ1g5czVDT0ZrbGQ5anYwSTA4VEpibk9zVjZITjF1YnpaVWlianNyQ1JZaXpkU1NRcENIV2h6OURBZTZyR3lWQWNYa3lPY21IX2t3cmt3V3duYzdDVWxVY0NtUWNyRHFFWmVSRFh4Ykt2Z21aUDNZN3ZSQXpIRFhlZFd3ZXZlcDdrdlVhYnZxd3JzV3Qtdw?oc=5",
+          "publishedAtUtc": "2026-12-18T08:57:07+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-18T08:57:07+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": null,
+      "type": "outgoing",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline suggests a departure. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "leeds",
+        "united",
+        "sights",
+        "signing",
+        "coventry",
+        "city"
+      ]
+    },
+    {
+      "id": "47213477c473762f",
+      "headline": "Sources: Derby County joined by Fulham and Coventry City in race to sign Jacob Shilton - Football Insider",
+      "summary": "",
+      "sourceName": "Football Insider",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOGJvZzE3Z3VjRGNVV1ZrNC1FdHFXSWhMaXRseXBMMjlKVmNrLWV3T1hnQmdEQnlubXo4ejVZQnZVbW5vVGQ3bFR4el9WX0hMX0szLTJOUEd5bUpvMGYzR3VjdDRnOS1ZMXBGRTMtQXdrbDJ6Vll5VjdqWE90eTRZUlo5UFNSLU9BTFAzb2NTX1JvUTdGM0RuS2c3ck9jMFJJaUpGelNLNlJOWmxHdWlEcjlMb1VzOXBueEoyeGZUQXpERUJkU1ducDJ1SEY5QjFIRnVlS21fWQ?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Football Insider",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOGJvZzE3Z3VjRGNVV1ZrNC1FdHFXSWhMaXRseXBMMjlKVmNrLWV3T1hnQmdEQnlubXo4ejVZQnZVbW5vVGQ3bFR4el9WX0hMX0szLTJOUEd5bUpvMGYzR3VjdDRnOS1ZMXBGRTMtQXdrbDJ6Vll5VjdqWE90eTRZUlo5UFNSLU9BTFAzb2NTX1JvUTdGM0RuS2c3ck9jMFJJaUpGelNLNlJOWmxHdWlEcjlMb1VzOXBueEoyeGZUQXpERUJkU1ducDJ1SEY5QjFIRnVlS21fWQ?oc=5",
+          "publishedAtUtc": "2026-12-17T18:40:21+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        },
+        {
+          "sourceId": "bing-news-coventry-transfer",
+          "sourceName": "Bing News (footballinsider247.com)",
+          "url": "https://www.footballinsider247.com/premier-league-news/sources-derby-county-joined-by-fulham-and-coventry-city-in-race-to-sign-jacob-shilton",
+          "publishedAtUtc": "2026-12-17T10:40:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-17T18:40:21+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": null,
+      "type": "other",
+      "reportedFee": null,
+      "credibility": "plausibleRumour",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline frames the move as a competitive race or swoop. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "sources",
+        "derby",
+        "county",
+        "joined",
+        "fulham",
+        "coventry"
+      ]
+    },
+    {
+      "id": "e2dadcfb80920a40",
+      "headline": "Sheffield United plot transfer move for \u00A33.5m Coventry City star - Football League World",
+      "summary": "",
+      "sourceName": "Football League World",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTHlyMk1pNXlMU0ZnV0lNX1VISV8taUd2dW1zUm41T3dLbl9lSjItaV9kZFRGNktCRHN3enpUNXJIR21GLTFZY3N1anVwSklPemZNdmJUSlp0ekJ0T3dqdHI5UnJ2Yi1sczVEX3FodTJHNG5wVlVOWUt6WnIySmduS0g3Y3pLWndRQ0kyNGp2YjZ2blRCZHg2a1duaWRXdTg?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Football League World",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTHlyMk1pNXlMU0ZnV0lNX1VISV8taUd2dW1zUm41T3dLbl9lSjItaV9kZFRGNktCRHN3enpUNXJIR21GLTFZY3N1anVwSklPemZNdmJUSlp0ekJ0T3dqdHI5UnJ2Yi1sczVEX3FodTJHNG5wVlVOWUt6WnIySmduS0g3Y3pLWndRQ0kyNGp2YjZ2blRCZHg2a1duaWRXdTg?oc=5",
+          "publishedAtUtc": "2026-12-17T10:24:06+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-17T10:24:06+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": "\u00A33.5m",
+      "credibility": "plausibleRumour",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline names a specific transfer fee. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "sheffield",
+        "united",
+        "plot",
+        "transfer",
+        "move",
+        "coventry"
+      ]
+    },
     {
       "id": "e4835ef7e06ecb9d",
       "headline": "Sheffield United target January move for Coventry City man",
@@ -45,6 +248,139 @@
       ]
     },
     {
+      "id": "54e217a5e75f213d",
+      "headline": "Sources: Coventry City open talks over Tristen Batanwi deal - Football Insider",
+      "summary": "",
+      "sourceName": "Football Insider",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYzRsaFJlb3ZhNWhkNXpqS1BUS0ltaHFNalhhM0wtaC1zQlhIaEdnVkl4c2dPU0MyaGwxVU5yTS1IYlZIUC04dWt2TmhHaUdPcTUwWEZIQWxBcTVrclE0bUJVSlB0RTB3ZGF0bFMzS2s4dW05T1kwU0daN0Qyel9xeXVmZEVnTTNaSHhFUjRQVXVodkREdXZHdVF1MUtVam5VNFV3a25LaEtnclNQYkE4NkxQcw?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Football Insider",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYzRsaFJlb3ZhNWhkNXpqS1BUS0ltaHFNalhhM0wtaC1zQlhIaEdnVkl4c2dPU0MyaGwxVU5yTS1IYlZIUC04dWt2TmhHaUdPcTUwWEZIQWxBcTVrclE0bUJVSlB0RTB3ZGF0bFMzS2s4dW05T1kwU0daN0Qyel9xeXVmZEVnTTNaSHhFUjRQVXVodkREdXZHdVF1MUtVam5VNFV3a25LaEtnclNQYkE4NkxQcw?oc=5",
+          "publishedAtUtc": "2026-12-16T16:09:12+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        },
+        {
+          "sourceId": "bing-news-coventry-transfer",
+          "sourceName": "Bing News (footballinsider247.com)",
+          "url": "https://www.footballinsider247.com/premier-league-news/sources-coventry-city-open-talks-over-tristen-batanwi-deal",
+          "publishedAtUtc": "2026-12-16T08:09:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-16T16:09:12+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "plausibleRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "sources",
+        "coventry",
+        "city",
+        "open",
+        "talks",
+        "over"
+      ]
+    },
+    {
+      "id": "08babb6894c7356e",
+      "headline": "Coventry City transfer rumours: Tatsuhiro Sakamoto, Aston Villa - BBC",
+      "summary": "",
+      "sourceName": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSlpNc0cyRnZPb2s0MlNQQllTTlJ6U1U4aU56ZEdydVE3SldHRl9uVWtGZktPNEk5YkNydHdnRDhFOENjWE5Xc2ZZdElCLWFRSmZxYUVpV2VzYzBuYmRSWUFubm9jek8yTnp1X3dCaFVkWDhURlJleV9Ua3dTU0JVZHhqRDM5eUxYQTlnRl9ibGEzY2pyUmd1dnlRSjlWSzJINzZ6UkR5NVVTOGxIWmd4bHZQdnVsLTgzSVlnSHhUc2JFN0pTWExMaWVjOEFCanUyb1hOOUxfUTNtc2dybUVmOGhR?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSlpNc0cyRnZPb2s0MlNQQllTTlJ6U1U4aU56ZEdydVE3SldHRl9uVWtGZktPNEk5YkNydHdnRDhFOENjWE5Xc2ZZdElCLWFRSmZxYUVpV2VzYzBuYmRSWUFubm9jek8yTnp1X3dCaFVkWDhURlJleV9Ua3dTU0JVZHhqRDM5eUxYQTlnRl9ibGEzY2pyUmd1dnlRSjlWSzJINzZ6UkR5NVVTOGxIWmd4bHZQdnVsLTgzSVlnSHhUc2JFN0pTWExMaWVjOEFCanUyb1hOOUxfUTNtc2dybUVmOGhR?oc=5",
+          "publishedAtUtc": "2026-12-15T07:36:46+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        },
+        {
+          "sourceId": "bing-news-coventry-transfer",
+          "sourceName": "Bing News (bbc.co.uk)",
+          "url": "https://www.bbc.co.uk/sport/football/articles/c6gqxwylx743o",
+          "publishedAtUtc": "2026-12-14T23:36:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-15T07:36:46+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "reputableReport",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "coventry",
+        "city",
+        "transfer",
+        "rumours",
+        "tatsuhiro",
+        "sakamoto"
+      ]
+    },
+    {
+      "id": "287b2b38efef86d6",
+      "headline": "Birmingham City and Wrexham set for January transfer tug-of-war for Coventry City promotion hero - news.bet365.com",
+      "summary": "",
+      "sourceName": "news.bet365.com",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPa3l5dnZxTFRkY0hneTRialFjblFjaGlabm4xRndOb2NsTEJUX2xSUXZIWXFsZkhjWE9Cd0FNTFhDblNLQ1FseVdXRXZ0U3lVY0lBYXViZHpLb1ljc0w5Z1l0UlluQVg3ZlVMNG1HTnFoelNGbFAtREtIQjRCaDl4QjEtLXFHRkpTQm5MWTVmTWxRYTVWYS1JQ2Jtak9vTzYxaVBqN3haZVBzaFBzN0F1ak1mXzdSaUZqTHN6b1hQUUZFLTZVV2JBbkR5RUcySzl0QVRXRElBdlpPZUxGRjBhQzRSbGR2LUlmQ1E?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "news.bet365.com",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPa3l5dnZxTFRkY0hneTRialFjblFjaGlabm4xRndOb2NsTEJUX2xSUXZIWXFsZkhjWE9Cd0FNTFhDblNLQ1FseVdXRXZ0U3lVY0lBYXViZHpLb1ljc0w5Z1l0UlluQVg3ZlVMNG1HTnFoelNGbFAtREtIQjRCaDl4QjEtLXFHRkpTQm5MWTVmTWxRYTVWYS1JQ2Jtak9vTzYxaVBqN3haZVBzaFBzN0F1ak1mXzdSaUZqTHN6b1hQUUZFLTZVV2JBbkR5RUcySzl0QVRXRElBdlpPZUxGRjBhQzRSbGR2LUlmQ1E?oc=5",
+          "publishedAtUtc": "2026-12-09T08:00:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-12-09T08:00:00+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 3,
+      "outrageousnessExplanation": "Score 3/10: a modest baseline because the headline contains no obvious sensational signals.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "birmingham",
+        "city",
+        "wrexham",
+        "january",
+        "transfer",
+        "coventry"
+      ]
+    },
+    {
       "id": "e558c300c0ab3aa0",
       "headline": "Portsmouth must consider transfer swoop for Coventry City man in January following Jayden Meghoma\u2019s injury: Opinion",
       "summary": "",
@@ -60,6 +396,14 @@
           "publishedAtUtc": "2026-12-05T07:15:00+00:00",
           "legalRating": "amber",
           "attributionText": "The72"
+        },
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOUx1aG9TU05NdGIyU21BWGIxSXRmLVpPRFQwN1JDR2ZfaEtfeE5yY0U0cFFNQWRtbjdiOTFwZjdWc2Y3V0VNa3hzYTdHamZHSV96YjhveW9kNnc3UFZFVENXdm1hYnItMVhROWpEUUdzTy00NXFIakQ4YzQzWE9CQ0FqUmlsZGNXbFZXZ1JCclQ?oc=5",
+          "publishedAtUtc": "2026-12-04T08:00:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
         }
       ],
       "publishedAtUtc": "2026-12-05T07:15:00+00:00",
@@ -99,6 +443,14 @@
           "publishedAtUtc": "2026-11-28T13:22:57+00:00",
           "legalRating": "amber",
           "attributionText": "The72"
+        },
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQ1ZCNnA2TEdhZE1pS3RleVQ1aG1DeTVxcGpETkVTOTQ1T2liczBqdHBwaC13aFNyMWlaejI0UzVLcl85eWd0TGw5Q0xTVHRzYTRwdTNBNHV3TUNOU0o3OVNjOFpqNGhlZ3k3V2s2dFNnLWVocnBaV2g0dEtQZEh0LUVoMA?oc=5",
+          "publishedAtUtc": "2026-11-28T08:00:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
         }
       ],
       "publishedAtUtc": "2026-11-28T13:22:57+00:00",
@@ -162,6 +514,45 @@
       ]
     },
     {
+      "id": "953faadc3592001b",
+      "headline": "Coventry City transfer news: Leeds United, Newcastle United ready to battle for Frank Lampard favourite?",
+      "summary": "",
+      "sourceName": "Bing News (sportsmole.co.uk)",
+      "url": "https://www.sportsmole.co.uk/football/coventry-city/transfer-talk/news/leeds-newcastle-ready-to-battle-for-coventry-star_609196.html",
+      "sourceId": "bing-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "bing-news-coventry-transfer",
+          "sourceName": "Bing News (sportsmole.co.uk)",
+          "url": "https://www.sportsmole.co.uk/football/coventry-city/transfer-talk/news/leeds-newcastle-ready-to-battle-for-coventry-star_609196.html",
+          "publishedAtUtc": "2026-11-16T01:42:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story."
+        }
+      ],
+      "publishedAtUtc": "2026-11-16T01:42:00+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline frames the move as a competitive race or swoop. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "coventry",
+        "city",
+        "transfer",
+        "news",
+        "leeds",
+        "united"
+      ]
+    },
+    {
       "id": "523ed7643a8342a4",
       "headline": "Birmingham City man wanted by Coventry City and Ipswich Town",
       "summary": "",
@@ -198,6 +589,84 @@
         "coventry",
         "ipswich",
         "town"
+      ]
+    },
+    {
+      "id": "f1af415cb6bc51af",
+      "headline": "Sky Blues linked with \u00A34.1m teen already a \u0027relatively complete midfielder\u0027 - Coventry Telegraph",
+      "summary": "",
+      "sourceName": "Coventry Telegraph",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSGYwSXpHaDVxSDdLcUx0OHhsXzYtQldFRU5hRUxfNmpEUEtPblZ2Q2ZZUVpSX3BnVGVOM3dVTGI2bzlpSWFPcmZKLVZKUkdRWGNwd1R5R3k0NWd5RnNPdFdBNEllaVBKMnIyM0lSQ2VJMnY1VWdCRWtUSjBuRU9LbUd6ZjBfQ3pxTDNpMGgtRkxHYkJUdEZPb2tVTGdvaXhUOEpYcGxXMTlDZi1VanBEa1hwWQ?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Coventry Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSGYwSXpHaDVxSDdLcUx0OHhsXzYtQldFRU5hRUxfNmpEUEtPblZ2Q2ZZUVpSX3BnVGVOM3dVTGI2bzlpSWFPcmZKLVZKUkdRWGNwd1R5R3k0NWd5RnNPdFdBNEllaVBKMnIyM0lSQ2VJMnY1VWdCRWtUSjBuRU9LbUd6ZjBfQ3pxTDNpMGgtRkxHYkJUdEZPb2tVTGdvaXhUOEpYcGxXMTlDZi1VanBEa1hwWQ?oc=5",
+          "publishedAtUtc": "2026-11-02T08:00:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-11-02T08:00:00+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": "\u00A34.1m",
+      "credibility": "reputableReport",
+      "outrageousnessScore": 4,
+      "outrageousnessExplanation": "Score 4/10: headline names a specific transfer fee. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "blues",
+        "linked",
+        "teen",
+        "already",
+        "relatively",
+        "complete"
+      ]
+    },
+    {
+      "id": "a9983b2220dd37a2",
+      "headline": "Frank Lampard \u0027key\u0027 to Fikayo Tomori future as \u0027surprise\u0027 Coventry City move possible - Football Insider",
+      "summary": "",
+      "sourceName": "Football Insider",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPV2lkMkFMUjZNbjliU1VvR05SNm5jcDhpWU9sSmJKOXk2TXBEQVhoTV8tNEdHclFZcC15MUxWblZpdEdGWjZfWC1BUmtWRnRCZFNmTkxqaDZrWkF4M1I1ek1OZ3A4QlNOOXpBcl9OS3VlcWxOV1R3YWVkb1lnQzZzSEd2dWVmYUVhUjBQQ3JWMXRKTzFaTWhDcW9oOXNNWGdfZUlVOVpfcEkydXk4QzZabnRFZHdDLVE0REd3cHAxX3JWdWlRc196dmxvYm5tNFV0aUE?oc=5",
+      "sourceId": "google-news-coventry-transfer",
+      "legalRating": "amber",
+      "sources": [
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Football Insider",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPV2lkMkFMUjZNbjliU1VvR05SNm5jcDhpWU9sSmJKOXk2TXBEQVhoTV8tNEdHclFZcC15MUxWblZpdEdGWjZfWC1BUmtWRnRCZFNmTkxqaDZrWkF4M1I1ek1OZ3A4QlNOOXpBcl9OS3VlcWxOV1R3YWVkb1lnQzZzSEd2dWVmYUVhUjBQQ3JWMXRKTzFaTWhDcW9oOXNNWGdfZUlVOVpfcEkydXk4QzZabnRFZHdDLVE0REd3cHAxX3JWdWlRc196dmxvYm5tNFV0aUE?oc=5",
+          "publishedAtUtc": "2026-10-22T07:00:00+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        }
+      ],
+      "publishedAtUtc": "2026-10-22T07:00:00+00:00",
+      "firstSeenAtUtc": "2026-12-18T15:52:16.2904044+00:00",
+      "playerName": null,
+      "currentClub": null,
+      "linkedClub": null,
+      "type": "other",
+      "reportedFee": null,
+      "credibility": "plausibleRumour",
+      "outrageousnessScore": 6,
+      "outrageousnessExplanation": "Score 6/10: headline uses sensational or blockbuster language. This reflects headline language, not whether the report is true.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "frank",
+        "lampard",
+        "fikayo",
+        "tomori",
+        "future",
+        "surprise"
       ]
     },
     {

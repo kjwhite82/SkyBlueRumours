@@ -7,7 +7,7 @@ using SkyBlueRumourMill.Collector;
 var tests = new (string Name, Func<Task> Run)[]
 {
     ("parses saved RSS and Atom fixtures and filters transfer headlines", ParseFeeds),
-    ("loads enabled RSS sources and enforces RSS-NO kill switches", SourceConfiguration),
+    ("loads enabled RSS and news-aggregator sources and enforces RSS-NO kill switches", SourceConfiguration),
     ("accepts RSS-CAUTION sources without legal-rating filtering", AcceptsClearedAmber),
     ("parses Reddit title metadata without post body or author data", ParsesRedditMetadata),
     ("fetches enabled sources once and honors the 30-minute interval", CollectsEnabledSourceOnce),
@@ -57,10 +57,22 @@ static Task ParseFeeds()
     Assert(!RumourProcessor.IsRelevantHeadline("Coventry City season ticket prices and stadium update"), "General club news should be excluded.");
     Assert(!RumourProcessor.IsRelevantHeadline("Man City transfer news, rumours and gossip"), "Transfer news unrelated to Coventry should be excluded.");
     Assert(RumourProcessor.IsRelevantHeadline("Coventry City linked with a new forward"), "Transfer links should be included.");
+    Assert(RumourProcessor.IsRelevantHeadline("Coventry City transfer news: Sky Blues in the mix for a striker"),
+        "Transfer news with a speculation signal should be included.");
     Assert(RumourProcessor.IsRelevantHeadline("Sky Blues make an offer for a striker"), "Sky Blues offers should be included.");
     Assert(RumourProcessor.IsRelevantHeadline("CCFC are keeping tabs on a midfielder"), "CCFC monitoring should be included.");
     Assert(RumourProcessor.IsRelevantHeadline("Frank Lampard approaches a target", ["Frank Lampard"]), "Verified Coventry coach aliases should be included.");
     Assert(!RumourProcessor.IsRelevantHeadline("Coventry City injury update"), "Injury-only news should be excluded.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Joe Cole urges Coventry City to back Frank Lampard in January transfer window"),
+        "A general transfer-window opinion without transfer intent should be excluded.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Transfer windows, squads and 100 up - inside a Coventry City press conference"),
+        "A general transfer-window or press-conference item without speculation should be excluded.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Get even more Coventry City transfer news and analysis for £1"),
+        "A generic transfer-news promotion without a rumour signal should be excluded.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Get even more Coventry City transfer news and analysis for £1 with our Winter Sale"),
+        "A sale promotion should not be mistaken for a player sale.");
+    Assert(RumourProcessor.IsRelevantHeadline("Leeds United set sights on signing Coventry City star as January sale stance emerges"),
+        "A genuine player-sale headline should remain eligible.");
     Assert(!RumourProcessor.IsRelevantHeadline("Coventry City Loan Watch: defender finally getting his chance"),
         "A general loan-development feature without transfer intent should be excluded.");
 
@@ -80,6 +92,29 @@ static Task ParseFeeds()
     var atomItems = FeedCollector.ParseFeed(atom, new FeedDescriptor("Fixture Atom", "https://fixture.example/atom"));
     Assert(atomItems.Count == 1 && atomItems[0].Url.EndsWith("/atom", StringComparison.Ordinal), "Atom links should be parsed.");
 
+    var aggregatorFeed = File.ReadAllText(Fixture("news-aggregators.rss"));
+    var googleItems = FeedCollector.ParseFeed(
+        aggregatorFeed,
+        new FeedDescriptor(
+            "Google News",
+            "https://news.google.com/rss/search?q=coventry",
+            SourceId: "google-news-coventry-transfer"));
+    Assert(googleItems[0].SourceName == "Football League World",
+        "Google News publisher attribution should use the RSS source element.");
+    Assert(new Uri(googleItems[0].Url).Host == "news.google.com",
+        "Google News item links should retain the feed-provided redirect.");
+
+    var bingItems = FeedCollector.ParseFeed(
+        aggregatorFeed,
+        new FeedDescriptor(
+            "Bing News",
+            "https://www.bing.com/news/search?q=coventry&format=rss",
+            SourceId: "bing-news-coventry-transfer"));
+    Assert(bingItems[1].Url == "https://example.co.uk/coventry/transfer?id=7&src=feed",
+        "Bing News links should use the embedded HTTPS publisher URL when available.");
+    Assert(bingItems[1].SourceName == "Bing News (example.co.uk)",
+        "Bing News attribution should include the publisher host without inventing a publisher name.");
+
     AssertThrows<System.Xml.XmlException>(() =>
         FeedCollector.ParseFeed("<not-xml", new FeedDescriptor("broken", "https://example.test")));
     return Task.CompletedTask;
@@ -88,10 +123,17 @@ static Task ParseFeeds()
 static async Task SourceConfiguration()
 {
     var registry = await SourceRegistry.LoadAsync(Path.Combine(AppContext.BaseDirectory, "sources.json"));
-    Assert(registry.Sources.Count == 2, "Expected the two verified publisher RSS sources in the registry.");
+    Assert(registry.Sources.Count == 4, "Expected two publisher feeds and two permitted news-aggregator feeds.");
     Assert(registry.Sources.All(source => source.LegalRating is "green" or "amber" or "red"), "Every source needs a known legal rating.");
-    Assert(registry.Sources.All(source => source.Enabled), "Both verified RSS sources should be enabled.");
+    Assert(registry.Sources.All(source => source.Enabled), "All verified and user-authorized RSS sources should be enabled.");
     Assert(registry.Sources.All(source => source.RssClassification is "rss-ok" or "rss-caution"), "Enabled sources need an allowed RSS classification.");
+    Assert(registry.Sources.Where(source => source.Id is "google-news-coventry-transfer" or "bing-news-coventry-transfer")
+            .All(source => source.RssClassification == "rss-caution"
+                && source.LegalRating == "amber"
+                && source.AllowedFields.SequenceEqual(["headline", "sourceName", "publishedAt", "canonicalUrl"])),
+        "News aggregators should stay caution-classified and metadata-only.");
+    Assert(registry.Sources.Single(source => source.Id == "google-news-coventry-transfer").RobotsAllowed,
+        "Google feed collection is enabled only under the user's confirmed written permission overriding the robots rule.");
 
     var disabledAmber = CreateSource("amber-off", enabled: false, legalRating: "amber", automationAllowed: false);
     using var handler = new StubHandler((_, _) => throw new InvalidOperationException("Disabled AMBER source must not be fetched."));

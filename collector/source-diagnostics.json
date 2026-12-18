@@ -1,5 +1,5 @@
 {
-  "lastRunAtUtc": "2026-12-18T15:35:51.3335418+00:00",
+  "lastRunAtUtc": "2026-12-18T15:54:12.4623626+00:00",
   "sources": [
     {
       "sourceId": "the72-coventry",
@@ -31,6 +31,38 @@
       "cooldownUntilUtc": null,
       "message": "Fetched within the last 30 minute(s).",
       "feedUrl": "https://sportwitness.co.uk/category/premier-league/coventry-city/feed/",
+      "rssClassification": "rss-caution"
+    },
+    {
+      "sourceId": "google-news-coventry-transfer",
+      "sourceName": "Google News",
+      "enabled": true,
+      "status": "rate-limited",
+      "itemsReturned": 102,
+      "coventryMatches": 81,
+      "transferMatches": 89,
+      "included": 34,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Fetched within the last 30 minute(s).",
+      "feedUrl": "https://news.google.com/rss/search?q=%22Coventry\u002BCity%22\u002Btransfer\u0026hl=en-GB\u0026gl=GB\u0026ceid=GB%3Aen",
+      "rssClassification": "rss-caution"
+    },
+    {
+      "sourceId": "bing-news-coventry-transfer",
+      "sourceName": "Bing News",
+      "enabled": true,
+      "status": "rate-limited",
+      "itemsReturned": 11,
+      "coventryMatches": 10,
+      "transferMatches": 10,
+      "included": 4,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Fetched within the last 30 minute(s).",
+      "feedUrl": "https://www.bing.com/news/search?q=%22Coventry\u002BCity%22\u002Btransfer\u0026format=rss",
       "rssClassification": "rss-caution"
     }
   ]

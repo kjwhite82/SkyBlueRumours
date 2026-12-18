@@ -177,6 +177,11 @@ public sealed class RumourProcessor
 
     public static bool IsTransferHeadline(string headline)
     {
+        if (ContainsAny(headline, "subscription", "subscribe", "get even more", "winter sale", "for £1"))
+        {
+            return false;
+        }
+
         if (ContainsWholeTerm(headline, "loan watch")
             && !ContainsAny(
                 headline,
@@ -187,7 +192,15 @@ public sealed class RumourProcessor
             return false;
         }
 
-        return TransferTerms.Any(term => ContainsWholeTerm(headline, term))
+        var hasIntentSignal = TransferTerms
+            .Where(term => term != "transfer")
+            .Any(term => ContainsWholeTerm(headline, term));
+        var hasTransferCoveragePhrase = ContainsAny(
+            headline,
+            "transfer rumour", "transfer rumor", "transfer gossip", "transfer talk");
+
+        return hasIntentSignal
+            || hasTransferCoveragePhrase
             || ContainsAny(headline, "in the mix", "set for", "race to sign", "sources say", "understood");
     }
 
