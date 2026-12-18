@@ -60,7 +60,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T19:58:49.3020268+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:49.6618419+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -70,7 +70,7 @@
       "lastTransferMatches": 8
     },
     "sportwitness-coventry": {
-      "eTag": "W/\u00224482-662ed893382e1\u0022",
+      "eTag": "W/\u00224480-662f00cfd5176\u0022",
       "lastModified": null,
       "items": [
         {
@@ -96,7 +96,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T19:58:49.5585458+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:50.3341647+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -462,7 +462,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T19:58:50.1069469+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:50.8989172+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -487,17 +487,6 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer rumours: Tatsuhiro Sakamoto, Aston Villa",
-          "url": "https://www.bbc.co.uk/sport/football/articles/c6gqxwylx743o",
-          "sourceName": "Bing News (bbc.co.uk)",
-          "publishedAtUtc": "2026-12-14T23:36:00+00:00",
-          "searchTerm": null,
-          "sourceId": "bing-news-coventry-transfer",
-          "legalRating": "amber",
-          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story.",
-          "coventryContextVerified": true
-        },
-        {
           "headline": "Sources: Derby County joined by Fulham and Coventry City in race to sign Jacob Shilton",
           "url": "https://www.footballinsider247.com/premier-league-news/sources-derby-county-joined-by-fulham-and-coventry-city-in-race-to-sign-jacob-shilton",
           "sourceName": "Bing News (footballinsider247.com)",
@@ -507,27 +496,16 @@
           "legalRating": "amber",
           "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story.",
           "coventryContextVerified": true
-        },
-        {
-          "headline": "Sky Sports: Coventry City in talks to sign 22-year-old Bundesliga star",
-          "url": "https://sports.yahoo.com/articles/sky-sports-coventry-city-talks-180000050.html",
-          "sourceName": "Bing News (sports.yahoo.com)",
-          "publishedAtUtc": "2026-06-29T11:00:00+00:00",
-          "searchTerm": null,
-          "sourceId": "bing-news-coventry-transfer",
-          "legalRating": "amber",
-          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story.",
-          "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T19:58:50.476717+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:51.1657231+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 11,
-      "lastCoventryMatches": 10,
-      "lastTransferMatches": 5
+      "lastItemsReturned": 9,
+      "lastCoventryMatches": 8,
+      "lastTransferMatches": 3
     },
     "coventrylive-transfer": {
       "eTag": null,
@@ -545,7 +523,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T19:58:50.7919879+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:51.8695343+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -558,9 +536,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:51.3928717+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:52.4731287+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 21,
@@ -568,12 +546,12 @@
       "lastTransferMatches": 1
     },
     "guardian-football": {
-      "eTag": "W/\u0022hash6482841359276218386\u0022",
+      "eTag": "W/\u0022hash4907386947474356151\u0022",
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:51.4937902+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:52.5426469+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 58,
@@ -584,48 +562,48 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:51.8202717+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:52.9780624+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 33,
+      "lastItemsReturned": 30,
       "lastCoventryMatches": 0,
-      "lastTransferMatches": 21
+      "lastTransferMatches": 19
     },
     "football365": {
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:52.1279155+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:53.3459573+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 45,
+      "lastItemsReturned": 39,
       "lastCoventryMatches": 0,
-      "lastTransferMatches": 28
+      "lastTransferMatches": 24
     },
     "talksport-football": {
-      "eTag": "\u0022844fb55063a568fd2308d87851213671\u0022",
-      "lastModified": "2026-12-18T19:44:30+00:00",
+      "eTag": "\u002214d258483af086a73d00320a205b9d1e\u0022",
+      "lastModified": "2026-12-18T22:46:19+00:00",
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:52.6621428+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:53.9727414+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 100,
       "lastCoventryMatches": 1,
-      "lastTransferMatches": 23
+      "lastTransferMatches": 25
     },
     "youtube-all-things-sky-blue": {
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:52.7600451+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:54.1938876+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,
@@ -636,9 +614,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T19:58:52.8604662+00:00",
+      "lastFetchedAtUtc": "2026-12-18T23:33:54.8860295+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 2,
+      "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,
