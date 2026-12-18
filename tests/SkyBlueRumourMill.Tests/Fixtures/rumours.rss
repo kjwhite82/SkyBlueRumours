@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <item>
+      <title>Coventry City linked with a sensational Premier League striker</title>
+      <link>https://publisher.example/rumour?utm_source=feed</link>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Must not be copied into published rumour data.</description>
+    </item>
+    <item>
+      <title>Coventry City season-ticket update</title>
+      <link>https://publisher.example/tickets</link>
+      <pubDate>Fri, 18 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Man City transfer target draws interest</title>
+      <link>https://publisher.example/man-city</link>
+      <pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

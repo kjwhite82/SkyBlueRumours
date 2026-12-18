@@ -1,0 +1,109 @@
+{
+  "lastChecked": "2026-12-18",
+  "sources": [
+    {
+      "id": "bbc-coventry-city",
+      "name": "BBC Sport — Coventry City",
+      "homepageUrl": "https://www.bbc.co.uk/sport/football/teams/coventry-city",
+      "feedUrl": "https://feeds.bbci.co.uk/sport/football/teams/coventry-city/rss.xml",
+      "type": "rss",
+      "enabled": false,
+      "legalRating": "amber",
+      "automationAllowed": false,
+      "robotsAllowed": true,
+      "attributionText": "BBC Sport",
+      "allowedFields": [
+        "headline",
+        "sourceName",
+        "publishedAt",
+        "canonicalUrl"
+      ],
+      "rateLimitNotes": "Feed says ttl=15 minutes. Do not poll more often than hourly. Current BBC terms permit displaying an intact RSS feed for people, but prohibit extracting metadata; obtain permission before keyword-filtering or republishing selected entries. No key required.",
+      "termsUrl": "https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/#caniusebbcmetadataandrssfeeds",
+      "lastChecked": "2026-12-18",
+      "outrageousnessPotential": 2,
+      "restrictions": "Disabled: the checked terms permit an intact feed in limited circumstances but prohibit extracting selected metadata; no permission for keyword filtering or this site's use was verified.",
+      "minimumFetchIntervalHours": 24,
+      "cacheItems": false,
+      "retentionDays": 90
+    },
+    {
+      "id": "reddit-ccfc",
+      "name": "Reddit — r/ccfc",
+      "homepageUrl": "https://www.reddit.com/r/ccfc/",
+      "apiUrl": "https://oauth.reddit.com/r/ccfc/new?limit=100",
+      "type": "api",
+      "enabled": false,
+      "legalRating": "amber",
+      "automationAllowed": false,
+      "robotsAllowed": false,
+      "attributionText": "Reddit — r/ccfc",
+      "allowedFields": [
+        "headline",
+        "sourceName",
+        "publishedAt",
+        "canonicalUrl"
+      ],
+      "rateLimitNotes": "Not fetched: the official Data API requires an authorized app/OAuth credentials. Do not use Reddit's unauthenticated JSON or RSS as a workaround. Non-commercial app use is subject to current Data API terms; commercial use or other unapproved uses require a separate agreement. No post body, comments or author data are used. Do not cache post content; expire items when they disappear from the API listing and honor the API rate limit.",
+      "termsUrl": "https://www.redditinc.com/policies/data-api-terms",
+      "lastChecked": "2026-12-18",
+      "outrageousnessPotential": 8,
+      "restrictions": "Disabled until an authorized Reddit app is configured and the site's non-commercial status, API approval, attribution and deletion obligations are verified. Uses title/date/permalink only; post bodies, comments and authors are excluded. API content is not cached and old listings are not retained.",
+      "credentialEnvironmentVariable": "REDDIT_ACCESS_TOKEN",
+      "minimumFetchIntervalHours": 24,
+      "cacheItems": false,
+      "retentionDays": 0
+    },
+    {
+      "id": "bluesky-coventry-search",
+      "name": "Bluesky — public post search",
+      "homepageUrl": "https://bsky.app/",
+      "apiUrl": "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=Coventry%20City%20transfer&limit=100",
+      "type": "api",
+      "enabled": false,
+      "legalRating": "amber",
+      "automationAllowed": false,
+      "robotsAllowed": false,
+      "attributionText": "Bluesky",
+      "allowedFields": [
+        "authorHandle",
+        "publishedAt",
+        "canonicalUrl"
+      ],
+      "rateLimitNotes": "Bluesky documents public read endpoints that usually need no key, but this search endpoint returned HTTP 403 to the research fetcher today. Do not retry through alternate hosts or bypass controls. No explicit public-republication licence for post text was verified; do not retain or display post text without further review.",
+      "termsUrl": "https://bsky.social/about/support/tos",
+      "lastChecked": "2026-12-18",
+      "outrageousnessPotential": 8,
+      "restrictions": "Disabled: the public search endpoint returned HTTP 403. Do not retry through alternate hosts or bypass access controls. No public-republication licence for post text was verified.",
+      "minimumFetchIntervalHours": 24,
+      "cacheItems": false,
+      "retentionDays": 0
+    },
+    {
+      "id": "x-recent-search",
+      "name": "X — recent posts search",
+      "homepageUrl": "https://x.com/",
+      "apiUrl": "https://api.x.com/2/tweets/search/recent?query=%28%22Coventry%20City%22%20OR%20CCFC%20OR%20%22Sky%20Blues%22%29%20%28transfer%20OR%20rumour%20OR%20target%20OR%20loan%29&max_results=100",
+      "type": "api",
+      "enabled": false,
+      "legalRating": "amber",
+      "automationAllowed": false,
+      "robotsAllowed": false,
+      "attributionText": "X",
+      "allowedFields": [
+        "authorHandle",
+        "publishedAt",
+        "canonicalUrl"
+      ],
+      "rateLimitNotes": "Not fetched: requires an X developer account and bearer token. Current official pricing is pay-per-use; recent-post reads are priced per post and rates can change. API policy and display/deletion rules must be followed; review actual pricing and policies before enabling.",
+      "termsUrl": "https://docs.x.com/developer-terms/agreement",
+      "lastChecked": "2026-12-18",
+      "outrageousnessPotential": 9,
+      "restrictions": "Disabled: requires an X developer account and bearer token; recent-post reads are pay-per-use. No payment or public post-display permission is configured. Review current price, API agreement, display rules and deletion requirements before enabling.",
+      "credentialEnvironmentVariable": "X_BEARER_TOKEN",
+      "minimumFetchIntervalHours": 24,
+      "cacheItems": false,
+      "retentionDays": 0
+    }
+  ]
+}

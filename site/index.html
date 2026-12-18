@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#80c9f4">
+  <meta name="description" content="A daily, clearly-labelled roundup of Coventry City transfer rumours from public news feeds. Rumours are unverified unless officially confirmed.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sky Blue Rumour Mill">
+  <meta property="og:description" content="Every Coventry City rumour, from credible links to pure football gossip.">
+  <meta property="og:image" content="favicon.svg">
+  <title>Sky Blue Rumour Mill — Coventry City transfer rumours</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to rumours</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Sky Blue Rumour Mill home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>Sky Blue <strong>Rumour Mill</strong></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note">Independent fan-made roundup</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">☾ <span>Theme</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Your daily dose of transfer talk</p>
+        <h1 id="page-title">The rumour mill<br><span>never sleeps.</span></h1>
+        <p class="intro-text">Coventry City links from across the public web, all in one place. Some are solid. Some are spectacular. None are facts until confirmed.</p>
+        <p class="disclaimer"><strong>Rumours are unverified.</strong> We link to the original publisher and never present gossip as fact.</p>
+      </div>
+      <aside class="today-panel" aria-label="Today's rumour highlights">
+        <div class="today-panel-top">
+          <span class="panel-label">TODAY ON THE RUMOUR MILL</span>
+          <span class="updated" id="last-updated">Checking latest update…</span>
+        </div>
+        <div class="today-count"><span id="today-count">—</span><span>rumours found today</span></div>
+        <div class="wild-pick">
+          <span class="wild-label"><span aria-hidden="true">✦</span> MOST OUTRAGEOUS TODAY</span>
+          <h2 id="featured-headline">Finding today's wildest link…</h2>
+          <div class="wild-meta"><span id="featured-score" class="score-chip">— / 10</span><span id="featured-source"></span></div>
+        </div>
+      </aside>
+    </section>
+
+    <div id="stale-warning" class="notice notice-stale" role="status" hidden></div>
+    <div id="sample-notice" class="notice notice-sample" role="status" hidden>
+      You’re viewing illustrative sample stories. Run the collector to replace them with live feed results.
+    </div>
+
+    <section class="rumours-section" aria-labelledby="rumours-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE LATEST WHISPERS</p>
+          <h2 id="rumours-heading">Rumour roundup</h2>
+        </div>
+        <span id="result-count" class="result-count" aria-live="polite"></span>
+      </div>
+
+      <div class="controls">
+        <label class="search-wrap">
+          <span class="sr-only">Search players, clubs, sources or keywords</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search player, club, source…" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Filter by rumour type</span>
+          <select id="type-filter">
+            <option value="all">All rumours</option>
+            <option value="incoming">Incoming</option>
+            <option value="outgoing">Outgoing</option>
+            <option value="loans">Loans</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="outrageous">Most outrageous</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Filter by date</span>
+          <select id="date-filter">
+            <option value="all">Today + archive</option>
+            <option value="today">Today</option>
+            <option value="week">This week</option>
+            <option value="archive">Archive</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Sort rumours</span>
+          <select id="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="credibility">Credibility</option>
+            <option value="outrageousness">Outrageousness</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="load-status" class="load-status" role="status">Loading the latest rumours…</div>
+      <div id="rumour-grid" class="rumour-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">☁</span>
+        <h3>No whispers found</h3>
+        <p>Try another search or loosen your filters. The mill can only spin what it can find.</p>
+        <button id="clear-filters" class="button-secondary" type="button">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Sky Blue Rumour Mill</strong> is an independent fan project and is not affiliated with Coventry City Football Club.</p>
+      <p>Headlines and links belong to their original publishers. Rumour scores are playful editorial estimates, not truth ratings.</p>
+    </div>
+  </footer>
+</body>
+</html>
