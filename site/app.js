@@ -109,14 +109,24 @@ function renderOverview() {
   elements.todayCount.textContent = String(today.length);
 
   const updated = documentData?.lastUpdatedUtc;
+  const attempted = documentData?.lastAttemptedAtUtc;
   elements.lastUpdated.textContent = updated
     ? `Updated ${formatTime(updated)} London time`
-    : "Update time not available";
-  if (updated && Date.now() - new Date(updated).getTime() > 30 * 60 * 60 * 1000) {
+    : attempted
+      ? `Last checked ${formatTime(attempted)} London time — no live collection yet`
+      : "Update time not available";
+  if (documentData?.isStaleData
+    || updated && Date.now() - new Date(updated).getTime() > 90 * 60 * 1000) {
     elements.staleWarning.hidden = false;
-    elements.staleWarning.textContent = "The daily source check is overdue, so these links may be out of date. We’ll show the last collection until the next run.";
+    elements.staleWarning.textContent = documentData?.fallbackMessage
+      || "The latest collection is overdue; showing the last saved stories.";
+  } else {
+    elements.staleWarning.hidden = true;
   }
   elements.sampleNotice.hidden = !documentData?.isSampleData;
+  if (documentData?.isSampleData) {
+    elements.sampleNotice.textContent = "The cards below are fictional examples, not current transfer reports.";
+  }
 
   const top = [...today]
     .sort((a, b) => b.outrageousnessScore - a.outrageousnessScore)[0];
@@ -193,7 +203,11 @@ function createRumourCard(rumour) {
   const card = element("article", "rumour-card");
   const top = element("div", "card-top");
   top.append(element("span", "type-label", typeLabels[rumour.type] || "Other"));
-  top.append(element("span", "unverified-label", "Unverified rumour"));
+  top.append(element(
+    "span",
+    documentData?.isSampleData ? "sample-card-label" : "unverified-label",
+    documentData?.isSampleData ? "Fictional demo — not a real rumour" : "Unverified rumour"
+  ));
   top.append(element("span", `credibility credibility-${rumour.credibility}`, credibilityLabels[rumour.credibility] || "Unverified"));
   card.append(top);
   card.append(element("h3", "", rumour.headline));
@@ -224,7 +238,9 @@ function createRumourCard(rumour) {
 
   const sources = Array.isArray(rumour.sources) && rumour.sources.length
     ? rumour.sources
-    : [{ sourceName: rumour.sourceName, url: rumour.url, publishedAtUtc: rumour.publishedAtUtc }];
+    : rumour.url
+      ? [{ sourceName: rumour.sourceName, url: rumour.url, publishedAtUtc: rumour.publishedAtUtc }]
+      : [];
   const sourceLinks = element("div", "source-links");
   for (const source of sources) {
     const row = element("div", "source-row");
@@ -238,6 +254,9 @@ function createRumourCard(rumour) {
     link.setAttribute("aria-label", `Read original story at ${source.sourceName}: ${rumour.headline}`);
     row.append(name, time, link);
     sourceLinks.append(row);
+  }
+  if (sources.length === 0 && documentData?.isSampleData) {
+    sourceLinks.append(element("p", "sample-source-note", "No original link — this is a fictional example."));
   }
   bottom.append(sourceLinks);
   card.append(bottom);
@@ -255,7 +274,7 @@ function render() {
 
 async function loadData() {
   try {
-    const response = await fetch("data/rumours.json", { cache: "no-cache" });
+    const response = await fetch(new URL("data/rumours.json", document.baseURI), { cache: "no-cache" });
     if (!response.ok) throw new Error(`The data file returned HTTP ${response.status}.`);
     documentData = await response.json();
     if (!Array.isArray(documentData.rumours)) throw new Error("The data file is missing its rumours list.");
@@ -263,11 +282,24 @@ async function loadData() {
     renderOverview();
     render();
   } catch (error) {
-    elements.status.hidden = false;
-    elements.status.textContent = `Rumours could not be loaded: ${error.message} Refresh the page or try again later.`;
-    elements.status.setAttribute("role", "alert");
-    elements.grid.hidden = true;
-    elements.empty.hidden = true;
+    try {
+      const response = await fetch(new URL("data/sample-rumours.json", document.baseURI), { cache: "no-cache" });
+      if (!response.ok) throw new Error(`The sample fallback returned HTTP ${response.status}.`);
+      documentData = await response.json();
+      if (!Array.isArray(documentData.rumours)) throw new Error("The sample fallback is missing its rumours list.");
+      documentData.isSampleData = true;
+      documentData.isStaleData = true;
+      documentData.fallbackMessage = `Live data could not be loaded (${error.message}); showing fictional examples instead.`;
+      rumours = documentData.rumours;
+      renderOverview();
+      render();
+    } catch (fallbackError) {
+      elements.status.hidden = false;
+      elements.status.textContent = `Rumours and sample fallback could not be loaded: ${error.message}; ${fallbackError.message}`;
+      elements.status.setAttribute("role", "alert");
+      elements.grid.hidden = true;
+      elements.empty.hidden = true;
+    }
   }
 }
 

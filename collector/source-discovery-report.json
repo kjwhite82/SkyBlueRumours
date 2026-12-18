@@ -1,0 +1,64 @@
+{
+  "checkedOn": "2026-12-18",
+  "diagnostics": [
+    {
+      "sourceId": "bbc-coventry-city",
+      "sourceName": "BBC Sport \u2014 Coventry City",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Disabled: the checked terms permit an intact feed in limited circumstances but prohibit extracting selected metadata; no permission for keyword filtering or this site\u0027s use was verified."
+    },
+    {
+      "sourceId": "reddit-ccfc",
+      "sourceName": "Reddit \u2014 r/ccfc",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Disabled until an authorized Reddit app is configured and the site\u0027s non-commercial status, API approval, attribution and deletion obligations are verified. Uses title/date/permalink only; post bodies, comments and authors are excluded. API content is not cached and old listings are not retained."
+    },
+    {
+      "sourceId": "bluesky-coventry-search",
+      "sourceName": "Bluesky \u2014 public post search",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Disabled: the public search endpoint returned HTTP 403. Do not retry through alternate hosts or bypass access controls. No public-republication licence for post text was verified."
+    },
+    {
+      "sourceId": "x-recent-search",
+      "sourceName": "X \u2014 recent posts search",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Disabled: requires an X developer account and bearer token; recent-post reads are pay-per-use. No payment or public post-display permission is configured. Review current price, API agreement, display rules and deletion requirements before enabling."
+    }
+  ],
+  "decisions": [
+    "Web-wide search was not run: this project is configured for manual candidate review. Only the reviewed candidate list was checked."
+  ]
+}

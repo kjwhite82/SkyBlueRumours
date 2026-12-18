@@ -103,6 +103,7 @@ kbd { padding: 1px 5px; color: var(--muted); background: var(--page); border: 1p
 .card-top { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px; margin-bottom: 11px; }
 .type-label { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .unverified-label { padding: 4px 8px; color: var(--amber); background: var(--amber-bg); border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.sample-card-label { padding: 4px 8px; color: #713f12; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 999px; font-size: 10px; font-weight: 850; }
 .credibility { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
 .credibility-confirmed { color: var(--green); background: var(--green-bg); }
 .credibility-reputableReport { color: var(--sky-deep); background: var(--surface-soft); }
@@ -118,6 +119,7 @@ kbd { padding: 1px 5px; color: var(--muted); background: var(--page); border: 1p
 .source-row strong { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-weight: 750; }
 .source-row time { color: var(--muted); text-align: right; }
 .source-row .story-link { grid-column: 1 / -1; min-height: 34px; }
+.sample-source-note { margin: 0; color: var(--muted); font-size: 11px; }
 .outrage-line { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
 .outrage-caption { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 700; }
 .meter { flex: 1; height: 6px; overflow: hidden; background: var(--surface-soft); border-radius: 999px; }

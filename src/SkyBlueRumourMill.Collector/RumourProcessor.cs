@@ -8,6 +8,17 @@ public sealed class RumourProcessor
 {
     private static readonly Regex FeePattern = new(@"£\s?\d+(?:\.\d+)?\s?(?:m|million|k|thousand)?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex TokenPattern = new(@"[a-z0-9]+", RegexOptions.Compiled);
+    private static readonly string[] CoventryTerms = ["Coventry City", "Sky Blues", "CCFC"];
+    private static readonly string[] TransferTerms =
+    [
+        "transfer", "rumour", "rumor", "gossip", "linked", "link", "interested",
+        "interest", "target", "loan", "signing", "sign", "signs", "signed", "bid",
+        "offer", "talks", "deal", "move", "swoop", "race", "battle", "monitoring",
+        "keeping tabs", "watched", "scouted", "contract", "release clause",
+        "departure", "exit", "leave", "leaves", "leaving", "sold", "sale", "wanted",
+        "chase", "pursuit", "approach", "enquiry", "enquiries", "inquiry",
+        "inquiries", "medical", "agreed", "agree", "fee"
+    ];
     private static readonly HashSet<string> StopWords = new(StringComparer.Ordinal)
     {
         "a", "an", "and", "at", "for", "from", "has", "have", "in", "is", "of", "on", "the", "to", "with"
@@ -79,10 +90,10 @@ public sealed class RumourProcessor
         DateTimeOffset now)
     {
         var candidates = incoming
-            .Where(IsRelevantHeadline)
+            .Where(item => IsRelevantHeadline(item))
             .Select(item => Create(item, now))
             .Concat(existing
-                .Where(rumour => IsRelevantHeadline(rumour.Headline))
+                .Where(IsRelevantRumour)
                 .OrderByDescending(rumour => rumour.PublishedAtUtc ?? rumour.FirstSeenAtUtc))
             .OrderByDescending(rumour => rumour.PublishedAtUtc ?? rumour.FirstSeenAtUtc)
             .ToList();
@@ -145,22 +156,29 @@ public sealed class RumourProcessor
         return "other";
     }
 
-    public static bool IsRelevantHeadline(string headline) =>
-        ContainsAny(headline, "Coventry", "Sky Blues", "CCFC")
+    public static bool IsRelevantHeadline(
+        string headline,
+        IReadOnlyCollection<string>? knownCoventryNames = null) =>
+        (ContainsAny(headline, CoventryTerms)
+            || knownCoventryNames?.Any(name => ContainsWholeTerm(headline, name)) == true)
         && IsTransferHeadline(headline);
 
-    public static bool IsRelevantHeadline(FeedItem item) =>
-        IsRelevantHeadline(item.Headline)
-        || (item.SourceId == "reddit-ccfc" && IsTransferHeadline(item.Headline));
+    public static bool IsRelevantHeadline(
+        FeedItem item,
+        IReadOnlyCollection<string>? knownCoventryNames = null) =>
+        IsRelevantHeadline(item.Headline, knownCoventryNames)
+        || item.CoventryContextVerified && IsTransferHeadline(item.Headline)
+        || item.SourceId == "reddit-ccfc" && IsTransferHeadline(item.Headline);
+
+    public static bool MentionsCoventry(
+        string headline,
+        IReadOnlyCollection<string>? knownCoventryNames = null) =>
+        ContainsAny(headline, CoventryTerms)
+        || knownCoventryNames?.Any(name => ContainsWholeTerm(headline, name)) == true;
 
     public static bool IsTransferHeadline(string headline) =>
-        ContainsAny(headline,
-            "transfer", "signing", "signs", "linked", "link with", "target", "interested",
-            "in the mix", "bid", "talks", "loan", "contract", "departure", "leaves",
-            "leaving", "depart", "exit", "sold", "sale", "deal", "agrees", "agreed",
-            "joins", "joined", "move", "moves", "rumour", "rumor", "fee", "set for",
-            "gossip", "race to sign", "swoop", "shock", "battle for", "monitoring",
-            "keeping tabs", "exclusive", "sources say", "understood");
+        TransferTerms.Any(term => ContainsWholeTerm(headline, term))
+        || ContainsAny(headline, "in the mix", "set for", "race to sign", "sources say", "understood");
 
     public static string ClassifyCredibility(FeedItem item)
     {
@@ -300,6 +318,11 @@ public sealed class RumourProcessor
                     rumour.SourceName)
             ];
 
+    private static bool IsRelevantRumour(Rumour rumour) =>
+        IsRelevantHeadline(rumour.Headline)
+        || rumour.Tags.Contains("Coventry City", StringComparer.OrdinalIgnoreCase)
+            && IsTransferHeadline(rumour.Headline);
+
     private static string CreateId(string url)
     {
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(CanonicalUrl(url)));
@@ -308,4 +331,11 @@ public sealed class RumourProcessor
 
     private static bool ContainsAny(string value, params string[] terms) =>
         terms.Any(term => value.Contains(term, StringComparison.OrdinalIgnoreCase));
+
+    private static bool ContainsWholeTerm(string value, string term) =>
+        !string.IsNullOrWhiteSpace(term)
+        && Regex.IsMatch(
+            value,
+            $@"(?<![\p{{L}}\p{{N}}]){Regex.Escape(term)}(?![\p{{L}}\p{{N}}])",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 }

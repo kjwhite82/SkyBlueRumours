@@ -2,7 +2,7 @@ name: Daily collection and GitHub Pages deployment
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -26,15 +26,17 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Collect enabled, legally cleared sources
-        run: dotnet run --project src/SkyBlueRumourMill.Collector/SkyBlueRumourMill.Collector.csproj --configuration Release -- collect --sources collector/sources.json
+      - name: Build collector and tests
+        run: dotnet build SkyBlueRumourMill.sln --configuration Release
+      - name: Collect cleared sources and preserve last good data
+        run: dotnet run --project src/SkyBlueRumourMill.Collector/SkyBlueRumourMill.Collector.csproj --configuration Release -- collect --sources collector/sources.json --output site/data/rumours.json --cache site/data/feed-cache.json --diagnostics collector/source-diagnostics.json --samples site/data/sample-rumours.json
       - name: Save updated data and HTTP validators
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/rumours.json site/data/feed-cache.json
+          git add site/data/rumours.json site/data/feed-cache.json collector/source-diagnostics.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update daily Coventry City rumour data"
+            git commit -m "Update Coventry City rumour data"
             # GITHUB_TOKEN pushes do not trigger another workflow run.
             git push
           fi

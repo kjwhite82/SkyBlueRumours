@@ -1,0 +1,61 @@
+{
+  "lastRunAtUtc": "2026-12-18T15:06:56.546982+00:00",
+  "sources": [
+    {
+      "sourceId": "bbc-coventry-city",
+      "sourceName": "BBC Sport \u2014 Coventry City",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Source kill switch is off."
+    },
+    {
+      "sourceId": "reddit-ccfc",
+      "sourceName": "Reddit \u2014 r/ccfc",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Source kill switch is off."
+    },
+    {
+      "sourceId": "bluesky-coventry-search",
+      "sourceName": "Bluesky \u2014 public post search",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Source kill switch is off."
+    },
+    {
+      "sourceId": "x-recent-search",
+      "sourceName": "X \u2014 recent posts search",
+      "enabled": false,
+      "status": "disabled",
+      "itemsReturned": 0,
+      "coventryMatches": 0,
+      "transferMatches": 0,
+      "included": 0,
+      "consecutiveFailures": 0,
+      "consecutiveEmptyRuns": 0,
+      "cooldownUntilUtc": null,
+      "message": "Source kill switch is off."
+    }
+  ]
+}

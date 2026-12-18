@@ -63,3 +63,22 @@ Current checked endpoint snapshots: BBC team RSS 21 items / 0 transfer-keyword h
 To enable an AMBER candidate, first resolve the specific condition in its row (written permission, authorized developer agreement, approved use, and deletion/display obligations), recheck the linked terms and robots/API policy, document the evidence/date, set `automationAllowed` true, then set `enabled` true. API credentials belong in environment variables or repository secrets, never the registry. Reddit parsing currently uses only title/date/permalink metadata; author names, post bodies and comments are excluded, response content is not cached, and source retention is zero so removed listings are not archived.
 
 Terms changes are not machine-interpreted or automatically monitored; a public website cannot safely infer legal permission from a successful HTTP response. `lastChecked` records a human review date. Recheck terms before activation and after any provider policy notice, access change, or error indicating changed conditions. Disable immediately with `enabled: false`; do not retry a blocked endpoint through another route. Label every unconfirmed link as an unverified rumour and link prominently to the original.
+
+## Additional leads checked on 2026-12-18
+
+| Candidate | Finding | Decision |
+|---|---|---|
+| [Coventry Wire](https://coventry.theclubwire.com/) | The public landing page says it pulls from TEAMtalk, BBC Sport, fan sites and international press, but requires a visitor to press “Fetch latest”. No publisher feed/API or reuse terms were found; `/terms` and `/robots.txt` returned 404. Its advertised upstream sources include publishers whose terms prohibit automated extraction or selective metadata reuse. | **AMBER — not added.** No machine-readable endpoint or reuse permission was verified. Do not fetch its page or relay its aggregate until written permission and an official endpoint are provided. |
+| [DragonFootball Coventry rumours](https://dragonfootball.co.uk/teams/coventry-city/rumours/) | The page presents a rumour dashboard, but no public feed/API was verified. Its [terms](https://dragonfootball.co.uk/terms/) say content may not be reproduced, republished, scraped, sold or commercially exploited without prior written consent; section 7 additionally prohibits scraping, harvesting or systematic extraction without written consent. Its robots file lists sitemaps but does not grant content-reuse permission. | **RED — not added.** No automated collection or republication without written consent. |
+
+<!-- AUTO SOURCE DISCOVERY START -->
+### Daily discovery and health check
+
+Checked: **2026-12-18**. Web-wide search is not configured; this run checked only manually reviewed candidates.
+
+| Source / decision | Outcome |
+|---|---|
+| Web-wide search was not run: this project is configured for manual candidate review. Only the reviewed candidate list was checked. | recorded |
+
+<!-- AUTO SOURCE DISCOVERY END -->
+

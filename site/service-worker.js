@@ -1,11 +1,13 @@
-const CACHE_NAME = "sky-blue-rumour-mill-v3";
+const CACHE_NAME = "sky-blue-rumour-mill-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=3",
-  "./app.js?v=3",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./manifest.webmanifest",
-  "./favicon.svg"
+  "./favicon.svg",
+  "./data/rumours.json",
+  "./data/sample-rumours.json"
 ];
 
 self.addEventListener("install", event => {

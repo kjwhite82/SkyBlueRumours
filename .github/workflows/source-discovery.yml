@@ -1,0 +1,38 @@
+name: Daily source discovery and health check
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  review-candidates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build source validator
+        run: dotnet build src/SkyBlueRumourMill.Collector/SkyBlueRumourMill.Collector.csproj --configuration Release
+      - name: Validate manually reviewed candidates and source health
+        run: dotnet run --project src/SkyBlueRumourMill.Collector/SkyBlueRumourMill.Collector.csproj --configuration Release --no-build -- discover-sources --sources collector/sources.json --candidates collector/discovery-candidates.json --diagnostics collector/source-discovery-report.json --docs docs/sources.md --cache site/data/feed-cache.json
+      - name: Commit discovery decisions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collector/sources.json collector/source-discovery-report.json docs/sources.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily source discovery report"
+            git push
+          fi

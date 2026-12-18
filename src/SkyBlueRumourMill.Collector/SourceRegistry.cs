@@ -3,6 +3,8 @@ namespace SkyBlueRumourMill.Collector;
 public sealed class SourceRegistry
 {
     public required List<SourceDefinition> Sources { get; init; }
+    public List<string> CoventryPlayerCoachAliases { get; init; } = [];
+    public string? CoventryAliasesLastChecked { get; init; }
 
     public static async Task<SourceRegistry> LoadAsync(string path, CancellationToken cancellationToken = default)
     {
@@ -30,12 +32,11 @@ public sealed class SourceRegistry
             {
                 throw new InvalidDataException($"RED source '{source.Id}' must never be enabled.");
             }
-
         }
     }
 }
 
-public sealed class SourceDefinition
+public sealed record SourceDefinition
 {
     public required string Id { get; init; }
     public required string Name { get; init; }
@@ -54,10 +55,14 @@ public sealed class SourceDefinition
     public required string LastChecked { get; init; }
     public required int OutrageousnessPotential { get; init; }
     public required string Restrictions { get; init; }
+    public bool PublicMetadataUseApproved { get; init; }
+    public string? DateDiscovered { get; init; }
+    public string? Notes { get; init; }
     public string? CredentialEnvironmentVariable { get; init; }
-    public int MinimumFetchIntervalHours { get; init; } = 24;
+    public int MinimumFetchIntervalMinutes { get; init; } = 30;
     public bool CacheItems { get; init; }
     public int RetentionDays { get; init; } = 90;
+    public bool UseConditionalRequests { get; init; } = true;
 
     public string EndpointUrl => Type is "rss" or "atom"
         ? FeedUrl ?? throw new InvalidDataException($"Source '{Id}' has no feedUrl.")

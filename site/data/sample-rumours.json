@@ -1,0 +1,56 @@
+{
+  "lastUpdatedUtc": null,
+  "isSampleData": true,
+  "rumours": [
+    {
+      "id": "sample-moon-rock",
+      "headline": "ILLUSTRATIVE SAMPLE — Fictional forward linked with Coventry City for one gold-plated moon rock",
+      "summary": "",
+      "sourceName": "Illustrative sample",
+      "url": "",
+      "sourceId": "sample",
+      "legalRating": "amber",
+      "sources": [],
+      "publishedAtUtc": null,
+      "firstSeenAtUtc": "2026-12-18T00:00:00+00:00",
+      "playerName": "Fictional forward",
+      "currentClub": "Lunar League",
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": "one moon rock",
+      "credibility": "weakRumour",
+      "outrageousnessScore": 10,
+      "outrageousnessExplanation": "This is an entirely fictional example with an impossible fee; it is not a real transfer report.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "Fictional demo"
+      ]
+    },
+    {
+      "id": "sample-lunar-swoop",
+      "headline": "ILLUSTRATIVE SAMPLE — Sky Blues launch a fictional swoop for a striker from the Lunar League",
+      "summary": "",
+      "sourceName": "Illustrative sample",
+      "url": "",
+      "sourceId": "sample",
+      "legalRating": "amber",
+      "sources": [],
+      "publishedAtUtc": null,
+      "firstSeenAtUtc": "2026-12-18T00:00:00+00:00",
+      "playerName": "Fictional striker",
+      "currentClub": "Lunar League",
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 9,
+      "outrageousnessExplanation": "This is a fictional example involving an imaginary league; it is not a real transfer report.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "Fictional demo"
+      ]
+    }
+  ]
+}

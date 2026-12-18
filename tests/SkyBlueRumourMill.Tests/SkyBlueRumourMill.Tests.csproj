@@ -4,6 +4,7 @@
     <ProjectReference Include="..\..\src\SkyBlueRumourMill.Collector\SkyBlueRumourMill.Collector.csproj" />
     <Content Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\collector\sources.json" Link="sources.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\site\data\sample-rumours.json" Link="sample-rumours.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

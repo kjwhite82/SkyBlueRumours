@@ -24,5 +24,11 @@ jobs:
         run: dotnet run --project tests/SkyBlueRumourMill.Tests/SkyBlueRumourMill.Tests.csproj --configuration Release --no-build
       - name: Validate source registry and generated data JSON
         run: python -m json.tool collector/sources.json > /dev/null
+      - name: Validate discovery and fallback JSON
+        run: |
+          python -m json.tool collector/discovery-candidates.json > /dev/null
+          python -m json.tool site/data/sample-rumours.json > /dev/null
       - name: Validate generated data JSON
         run: python -m json.tool site/data/rumours.json > /dev/null
+      - name: Check website JavaScript
+        run: node --check site/app.js

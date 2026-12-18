@@ -29,55 +29,60 @@ public sealed class FeedCollector(HttpClient httpClient)
         var cache = File.Exists(cachePath)
             ? await JsonDataStore.ReadAsync<FeedCache>(cachePath, cancellationToken)
             : new FeedCache();
-        var updatedFeeds = new Dictionary<string, FeedCacheEntry>(StringComparer.Ordinal);
+        var updatedFeeds = new Dictionary<string, FeedCacheEntry>(cache.Feeds, StringComparer.Ordinal);
         var items = new List<FeedItem>();
+        var diagnostics = new List<SourceDiagnostic>();
         var successes = 0;
         var failures = 0;
         var now = DateTimeOffset.UtcNow;
 
-        foreach (var source in registry.Sources.Where(source => source.Enabled))
+        foreach (var source in registry.Sources)
         {
+            var cached = cache.Feeds.GetValueOrDefault(source.Id);
+            if (!source.Enabled)
+            {
+                diagnostics.Add(ToDiagnostic(source, "disabled", cached, "Source kill switch is off."));
+                continue;
+            }
+
             if (!source.AutomationAllowed)
             {
-                Console.Error.WriteLine($"SKIPPED {source.Name}: automated access is not cleared.");
-                failures++;
+                diagnostics.Add(ToDiagnostic(source, "blocked-by-policy", cached, "Automated access has not been cleared."));
                 continue;
             }
 
             if (!source.RobotsAllowed)
             {
-                Console.Error.WriteLine($"SKIPPED {source.Name}: robots/access permission is not cleared.");
-                failures++;
+                diagnostics.Add(ToDiagnostic(source, "blocked-by-robots", cached, "Robots or access rules prohibit this request."));
                 continue;
             }
 
-            if (source.LegalRating == "amber" && string.IsNullOrWhiteSpace(source.Restrictions))
+            if (!source.PublicMetadataUseApproved)
             {
-                Console.Error.WriteLine($"SKIPPED {source.Name}: AMBER restrictions are not documented.");
-                failures++;
+                diagnostics.Add(ToDiagnostic(source, "needs-use-approval", cached, "Public metadata use has not been explicitly cleared."));
                 continue;
             }
 
-            var cached = cache.Feeds.GetValueOrDefault(source.Id);
+            if (cached?.CooldownUntilUtc is { } cooldownUntil && cooldownUntil > now)
+            {
+                var cachedItems = source.CacheItems ? cached.Items : [];
+                items.AddRange(cachedItems);
+                diagnostics.Add(ToDiagnostic(source, "cooldown", cached, $"Cooling down until {cooldownUntil:O}."));
+                continue;
+            }
+
+            var minimumFetchInterval = Math.Max(30, source.MinimumFetchIntervalMinutes);
             if (cached?.LastFetchedAtUtc is { } lastFetched
-                && source.MinimumFetchIntervalHours > 0
-                && lastFetched > now.AddHours(-source.MinimumFetchIntervalHours))
+                && lastFetched > now.AddMinutes(-minimumFetchInterval))
             {
-                Console.WriteLine($"SKIPPED {source.Name}: fetched within the last {source.MinimumFetchIntervalHours} hour(s).");
-                updatedFeeds[source.Id] = cached;
-                if (source.CacheItems)
-                {
-                    items.AddRange(cached.Items);
-                }
+                var cachedItems = source.CacheItems ? cached.Items : [];
+                items.AddRange(cachedItems);
+                diagnostics.Add(ToDiagnostic(source, "rate-limited", cached, $"Fetched within the last {minimumFetchInterval} minute(s)."));
                 continue;
             }
 
-            var result = await FetchAsync(source, cached, cancellationToken);
-            if (result.CacheEntry is not null)
-            {
-                updatedFeeds[source.Id] = result.CacheEntry;
-            }
-
+            var result = await FetchAsync(source, cached, registry.CoventryPlayerCoachAliases, cancellationToken);
+            updatedFeeds[source.Id] = result.CacheEntry;
             items.AddRange(result.Items);
             if (result.Succeeded)
             {
@@ -87,13 +92,35 @@ public sealed class FeedCollector(HttpClient httpClient)
             {
                 failures++;
             }
+            diagnostics.Add(new SourceDiagnostic(
+                source.Id,
+                source.Name,
+                source.Enabled,
+                result.Status,
+                result.ItemsReturned,
+                result.CoventryMatches,
+                result.TransferMatches,
+                result.Items.Count,
+                result.CacheEntry.ConsecutiveFailures,
+                result.CacheEntry.ConsecutiveEmptyRuns,
+                result.CacheEntry.CooldownUntilUtc,
+                result.Message));
         }
 
         await JsonDataStore.WriteAsync(cachePath, new FeedCache { Feeds = updatedFeeds }, cancellationToken);
-        return new FeedCollectionResult { Items = items, SuccessfulFeeds = successes, FailedFeeds = failures };
+        return new FeedCollectionResult
+        {
+            Items = items,
+            SuccessfulFeeds = successes,
+            FailedFeeds = failures,
+            Diagnostics = diagnostics
+        };
     }
 
-    public static List<FeedItem> ParseFeed(string xml, FeedDescriptor feed)
+    public static List<FeedItem> ParseFeed(
+        string xml,
+        FeedDescriptor feed,
+        IReadOnlyCollection<string>? knownCoventryNames = null)
     {
         var document = XDocument.Parse(xml, LoadOptions.None);
         var entries = document.Descendants()
@@ -129,11 +156,6 @@ public sealed class FeedCollector(HttpClient httpClient)
                 ? parsedDate
                 : null;
 
-            if (!RumourProcessor.IsRelevantHeadline(headline))
-            {
-                continue;
-            }
-
             parsed.Add(new FeedItem(
                 headline,
                 uri.ToString(),
@@ -142,7 +164,8 @@ public sealed class FeedCollector(HttpClient httpClient)
                 feed.SearchTerm,
                 feed.SourceId,
                 feed.LegalRating,
-                feed.AttributionText));
+                feed.AttributionText,
+                RumourProcessor.MentionsCoventry(headline, knownCoventryNames)));
         }
 
         return parsed;
@@ -151,6 +174,7 @@ public sealed class FeedCollector(HttpClient httpClient)
     private async Task<FetchResult> FetchAsync(
         SourceDefinition source,
         FeedCacheEntry? cached,
+        IReadOnlyCollection<string> knownCoventryNames,
         CancellationToken cancellationToken)
     {
         try
@@ -190,7 +214,7 @@ public sealed class FeedCollector(HttpClient httpClient)
             }
 
             using var request = new HttpRequestMessage(HttpMethod.Get, source.EndpointUrl);
-            if (source.Type is "rss" or "atom" && source.CacheItems)
+            if (source.UseConditionalRequests)
             {
                 if (cached?.ETag is not null && EntityTagHeaderValue.TryParse(cached.ETag, out var entityTag))
                 {
@@ -210,14 +234,45 @@ public sealed class FeedCollector(HttpClient httpClient)
             }
 
             using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-            if (response.StatusCode == HttpStatusCode.NotModified && cached is not null && source.CacheItems)
+            if (response.StatusCode == HttpStatusCode.NotModified && cached is not null)
             {
-                Console.WriteLine($"OK {source.Name}: 304 not modified; using {cached.Items.Count} cached item(s).");
-                return new FetchResult(cached.Items, cached with { LastFetchedAtUtc = DateTimeOffset.UtcNow }, true);
+                var notModifiedCache = cached with
+                {
+                    LastFetchedAtUtc = DateTimeOffset.UtcNow,
+                    ConsecutiveFailures = 0,
+                    CooldownUntilUtc = null,
+                    LastError = null
+                };
+                var unchangedItems = source.CacheItems ? cached.Items : [];
+                return new FetchResult(
+                    unchangedItems,
+                    notModifiedCache,
+                    true,
+                    "not-modified",
+                    cached.LastItemsReturned,
+                    cached.LastCoventryMatches,
+                    cached.LastTransferMatches,
+                    null);
             }
 
-            response.EnsureSuccessStatusCode();
+            if (!response.IsSuccessStatusCode)
+            {
+                var statusCode = (int)response.StatusCode;
+                var error = $"HTTP {statusCode} {response.ReasonPhrase}".Trim();
+                return FailedResult(source, cached, error, response.Headers.RetryAfter, response.StatusCode);
+            }
+
+            if (response.Content.Headers.ContentLength is > 4_194_304)
+            {
+                return FailedResult(source, cached, "Feed response exceeded the 4 MiB safety limit.", null);
+            }
+
             var body = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (body.Length > 4_194_304)
+            {
+                return FailedResult(source, cached, "Feed response exceeded the 4 MiB safety limit.", null);
+            }
+
             var items = source.Type switch
             {
                 "rss" or "atom" => ParseFeed(body, new FeedDescriptor(
@@ -225,25 +280,43 @@ public sealed class FeedCollector(HttpClient httpClient)
                     source.EndpointUrl,
                     SourceId: source.Id,
                     LegalRating: source.LegalRating,
-                    AttributionText: source.AttributionText)),
+                    AttributionText: source.AttributionText), knownCoventryNames),
                 "api" when source.Id == "reddit-ccfc" => ParseReddit(body, source),
                 _ => throw new InvalidDataException($"unsupported source type '{source.Type}'")
             };
-            var storedItems = source.CacheItems ? items : [];
+            var coventryMatches = items.Count(item =>
+                RumourProcessor.MentionsCoventry(item.Headline, knownCoventryNames)
+                || item.SourceId == "reddit-ccfc");
+            var transferMatches = items.Count(item => RumourProcessor.IsTransferHeadline(item.Headline));
+            var relevantItems = items
+                .Where(item => RumourProcessor.IsRelevantHeadline(item, knownCoventryNames))
+                .Select(item => item with { CoventryContextVerified = true })
+                .ToList();
+            var consecutiveEmptyRuns = relevantItems.Count == 0
+                ? (cached?.ConsecutiveEmptyRuns ?? 0) + 1
+                : 0;
             var updatedCache = new FeedCacheEntry(
-                source.CacheItems ? response.Headers.ETag?.ToString() : null,
-                source.CacheItems ? response.Content.Headers.LastModified : null,
-                storedItems,
-                DateTimeOffset.UtcNow);
-            if (items.Count == 0)
-            {
-                Console.Error.WriteLine($"NO MATCHES {source.Name}: response contained no current Coventry City transfer headlines.");
-            }
-            else
-            {
-                Console.WriteLine($"OK {source.Name}: {items.Count} Coventry City transfer item(s).");
-            }
-            return new FetchResult(items, updatedCache, true);
+                response.Headers.ETag?.ToString() ?? cached?.ETag,
+                response.Content.Headers.LastModified ?? cached?.LastModified,
+                source.CacheItems ? relevantItems : [],
+                DateTimeOffset.UtcNow,
+                0,
+                consecutiveEmptyRuns,
+                null,
+                null,
+                items.Count,
+                coventryMatches,
+                transferMatches);
+            var status = relevantItems.Count == 0 ? "empty-or-irrelevant" : "ok";
+            return new FetchResult(
+                relevantItems,
+                updatedCache,
+                true,
+                status,
+                items.Count,
+                coventryMatches,
+                transferMatches,
+                relevantItems.Count == 0 ? "No current Coventry transfer-gossip headlines matched." : null);
         }
         catch (Exception exception) when (exception is HttpRequestException
             or TaskCanceledException
@@ -253,15 +326,73 @@ public sealed class FeedCollector(HttpClient httpClient)
             or InvalidDataException
             or UriFormatException)
         {
-            Console.Error.WriteLine($"FAILED {source.Name}: {exception.Message}");
-            var cacheEntry = new FeedCacheEntry(
-                cached?.ETag,
-                cached?.LastModified,
-                source.CacheItems ? cached?.Items ?? [] : [],
-                DateTimeOffset.UtcNow);
-            return new FetchResult(source.CacheItems ? cacheEntry.Items : [], cacheEntry, false);
+            return FailedResult(source, cached, exception.Message, null);
         }
     }
+
+    private static FetchResult FailedResult(
+        SourceDefinition source,
+        FeedCacheEntry? cached,
+        string error,
+        RetryConditionHeaderValue? retryAfter,
+        HttpStatusCode? statusCode = null)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var failures = (cached?.ConsecutiveFailures ?? 0) + 1;
+        var backoffMinutes = statusCode is HttpStatusCode.Forbidden or HttpStatusCode.Unauthorized
+            ? 7 * 24 * 60
+            : statusCode == HttpStatusCode.TooManyRequests
+                ? 60 * Math.Pow(2, Math.Min(failures - 1, 5))
+                : Math.Min(24 * 60, 30 * Math.Pow(2, Math.Min(failures - 1, 5)));
+        var cooldownUntil = retryAfter?.Date
+            ?? (retryAfter?.Delta is { } delta ? now.Add(delta) : now.AddMinutes(backoffMinutes));
+        if (cooldownUntil < now)
+        {
+            cooldownUntil = now.AddMinutes(30);
+        }
+
+        var entry = new FeedCacheEntry(
+            cached?.ETag,
+            cached?.LastModified,
+            source.CacheItems ? cached?.Items ?? [] : [],
+            now,
+            failures,
+            cached?.ConsecutiveEmptyRuns ?? 0,
+            cooldownUntil,
+            error,
+            cached?.LastItemsReturned ?? 0,
+            cached?.LastCoventryMatches ?? 0,
+            cached?.LastTransferMatches ?? 0);
+        Console.Error.WriteLine($"FAILED {source.Name}: {error}; cooldown until {cooldownUntil:O}.");
+        return new FetchResult(
+            source.CacheItems ? entry.Items : [],
+            entry,
+            false,
+            "failed",
+            entry.LastItemsReturned,
+            entry.LastCoventryMatches,
+            entry.LastTransferMatches,
+            error);
+    }
+
+    private static SourceDiagnostic ToDiagnostic(
+        SourceDefinition source,
+        string status,
+        FeedCacheEntry? cache,
+        string? message) =>
+        new(
+            source.Id,
+            source.Name,
+            source.Enabled,
+            status,
+            cache?.LastItemsReturned ?? 0,
+            cache?.LastCoventryMatches ?? 0,
+            cache?.LastTransferMatches ?? 0,
+            source.CacheItems ? cache?.Items.Count ?? 0 : 0,
+            cache?.ConsecutiveFailures ?? 0,
+            cache?.ConsecutiveEmptyRuns ?? 0,
+            cache?.CooldownUntilUtc,
+            message ?? cache?.LastError);
 
     private static List<FeedItem> ParseReddit(string json, SourceDefinition source)
     {
@@ -317,10 +448,7 @@ public sealed class FeedCollector(HttpClient httpClient)
                 SourceId: source.Id,
                 LegalRating: source.LegalRating,
                 AttributionText: source.AttributionText);
-            if (RumourProcessor.IsRelevantHeadline(item))
-            {
-                items.Add(item);
-            }
+            items.Add(item);
         }
 
         return items;
@@ -331,6 +459,11 @@ public sealed class FeedCollector(HttpClient httpClient)
 
     private sealed record FetchResult(
         List<FeedItem> Items,
-        FeedCacheEntry? CacheEntry,
-        bool Succeeded);
+        FeedCacheEntry CacheEntry,
+        bool Succeeded,
+        string Status,
+        int ItemsReturned,
+        int CoventryMatches,
+        int TransferMatches,
+        string? Message);
 }

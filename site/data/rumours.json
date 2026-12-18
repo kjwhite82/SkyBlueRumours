@@ -1,5 +1,59 @@
 {
-  "lastUpdatedUtc": "2026-12-18T14:44:56.9509821+00:00",
-  "isSampleData": false,
-  "rumours": []
+  "lastUpdatedUtc": null,
+  "lastAttemptedAtUtc": "2026-12-18T15:06:56.546982+00:00",
+  "isSampleData": true,
+  "isStaleData": true,
+  "fallbackMessage": "Live collection returned no usable stories. These clearly labelled examples are fictional.",
+  "rumours": [
+    {
+      "id": "sample-moon-rock",
+      "headline": "ILLUSTRATIVE SAMPLE \u2014 Fictional forward linked with Coventry City for one gold-plated moon rock",
+      "summary": "",
+      "sourceName": "Illustrative sample",
+      "url": "",
+      "sourceId": "sample",
+      "legalRating": "amber",
+      "sources": [],
+      "publishedAtUtc": null,
+      "firstSeenAtUtc": "2026-12-18T15:06:56.546982+00:00",
+      "playerName": "Fictional forward",
+      "currentClub": "Lunar League",
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": "one moon rock",
+      "credibility": "weakRumour",
+      "outrageousnessScore": 10,
+      "outrageousnessExplanation": "This is an entirely fictional example with an impossible fee; it is not a real transfer report.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "Fictional demo"
+      ]
+    },
+    {
+      "id": "sample-lunar-swoop",
+      "headline": "ILLUSTRATIVE SAMPLE \u2014 Sky Blues launch a fictional swoop for a striker from the Lunar League",
+      "summary": "",
+      "sourceName": "Illustrative sample",
+      "url": "",
+      "sourceId": "sample",
+      "legalRating": "amber",
+      "sources": [],
+      "publishedAtUtc": null,
+      "firstSeenAtUtc": "2026-12-18T15:06:56.546982+00:00",
+      "playerName": "Fictional striker",
+      "currentClub": "Lunar League",
+      "linkedClub": "Coventry City",
+      "type": "incoming",
+      "reportedFee": null,
+      "credibility": "weakRumour",
+      "outrageousnessScore": 9,
+      "outrageousnessExplanation": "This is a fictional example involving an imaginary league; it is not a real transfer report.",
+      "tags": [
+        "Coventry City",
+        "Transfer news",
+        "Fictional demo"
+      ]
+    }
+  ]
 }

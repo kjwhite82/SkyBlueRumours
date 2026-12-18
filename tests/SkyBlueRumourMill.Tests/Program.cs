@@ -1,15 +1,20 @@
 using System.Text.Json;
 using System.Text;
 using System.Net;
+using System.Globalization;
 using SkyBlueRumourMill.Collector;
 
 var tests = new (string Name, Func<Task> Run)[]
 {
     ("parses saved RSS and Atom fixtures and filters transfer headlines", ParseFeeds),
     ("loads source registry and enforces legal kill switches", SourceConfiguration),
+    ("accepts cleared AMBER sources without rating-based filtering", AcceptsClearedAmber),
     ("parses Reddit title metadata without post body or author data", ParsesRedditMetadata),
-    ("fetches enabled sources once and honors daily cache intervals", CollectsEnabledSourceOnce),
+    ("fetches enabled sources once and honors the 30-minute interval", CollectsEnabledSourceOnce),
     ("continues after blocked, broken and slow sources", HandlesSourceFailures),
+    ("honors cooldowns, Retry-After, ETag and Last-Modified", HonorsHttpCachingAndCooldown),
+    ("daily source checks add valid candidates and reject unsafe or irrelevant ones", DiscoversCandidates),
+    ("preserves saved data and uses fictional samples only as fallback", PreservesDataOnEmptyCollection),
     ("deduplicates canonical URLs and similar headlines", Deduplicates),
     ("classifies rumour types and credibility", Classifies),
     ("scores outrageousness transparently", ScoresOutrageousness),
@@ -44,13 +49,18 @@ static Task ParseFeeds()
             "https://fixture.example/rss",
             SourceId: "fixture-green",
             AttributionText: "Fixture Green"));
-    Assert(rssItems.Count == 1, "Expected one RSS entry.");
+    Assert(rssItems.Count == 3, "All feed entries should be parsed so diagnostics can count unmatched items.");
     Assert(rssItems[0].SourceName == "Fixture Green", "The configured publisher name should be retained.");
     Assert(rssItems[0].PublishedAtUtc?.Year == 2026, "RSS publication date should be parsed.");
     Assert(rssItems[0].Url == "https://publisher.example/rumour?utm_source=feed", "Original feed links should be retained.");
+    Assert(rssItems.Count(item => RumourProcessor.IsRelevantHeadline(item.Headline)) == 1, "Only the relevant transfer headline should be included.");
     Assert(!RumourProcessor.IsRelevantHeadline("Coventry City season ticket prices and stadium update"), "General club news should be excluded.");
     Assert(!RumourProcessor.IsRelevantHeadline("Man City transfer news, rumours and gossip"), "Transfer news unrelated to Coventry should be excluded.");
     Assert(RumourProcessor.IsRelevantHeadline("Coventry City linked with a new forward"), "Transfer links should be included.");
+    Assert(RumourProcessor.IsRelevantHeadline("Sky Blues make an offer for a striker"), "Sky Blues offers should be included.");
+    Assert(RumourProcessor.IsRelevantHeadline("CCFC are keeping tabs on a midfielder"), "CCFC monitoring should be included.");
+    Assert(RumourProcessor.IsRelevantHeadline("Frank Lampard approaches a target", ["Frank Lampard"]), "Verified Coventry coach aliases should be included.");
+    Assert(!RumourProcessor.IsRelevantHeadline("Coventry City injury update"), "Injury-only news should be excluded.");
 
     const string atom = """
         <feed xmlns="http://www.w3.org/2005/Atom"><entry>
@@ -91,6 +101,26 @@ static async Task SourceConfiguration()
     Assert(redHandler.RequestCount == 0, "Invalid RED configuration must be rejected before any request.");
 }
 
+static async Task AcceptsClearedAmber()
+{
+    var source = CreateSource(
+        "amber-cleared",
+        enabled: true,
+        legalRating: "amber",
+        automationAllowed: true,
+        cacheItems: false);
+    using var handler = new StubHandler((_, _) =>
+        Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(File.ReadAllText(Fixture("rumours.rss")), Encoding.UTF8, "application/rss+xml")
+        }));
+    using var client = new HttpClient(handler);
+    var result = await CollectWith([source], client);
+    Assert(result.Items.Count == 1, "A cleared AMBER source should be included; rating alone must not exclude it.");
+    Assert(result.Items[0].LegalRating == "amber", "The legal rating should remain available for display.");
+    Assert(result.Diagnostics.Single().Included == 1, "Diagnostics should report the final included count.");
+}
+
 static async Task ParsesRedditMetadata()
 {
     var source = CreateSource(
@@ -102,7 +132,7 @@ static async Task ParsesRedditMetadata()
         apiUrl: "https://oauth.reddit.example/r/ccfc/new",
         credentialEnvironmentVariable: "REDDIT_ACCESS_TOKEN",
         cacheItems: false,
-        minimumFetchIntervalHours: 0);
+        minimumFetchIntervalMinutes: 0);
     var previousToken = Environment.GetEnvironmentVariable("REDDIT_ACCESS_TOKEN");
     Environment.SetEnvironmentVariable("REDDIT_ACCESS_TOKEN", "fixture-token");
     try
@@ -182,6 +212,219 @@ static async Task HandlesSourceFailures()
         var result = await CollectWith([source], client);
         Assert(result.FailedFeeds == 1 && result.Items.Count == 0, "A failed source should be reported without aborting collection.");
         Assert(handler.RequestCount == 1, "Blocked, broken and slow endpoints must not be retried.");
+    }
+}
+
+static async Task HonorsHttpCachingAndCooldown()
+{
+    var directory = NewTempDirectory();
+    try
+    {
+        var source = CreateSource(
+            "etag-fixture",
+            enabled: true,
+            legalRating: "green",
+            automationAllowed: true,
+            cacheItems: true);
+        var sourcesPath = Path.Combine(directory, "sources.json");
+        var cachePath = Path.Combine(directory, "cache.json");
+        await WriteRegistryAsync(sourcesPath, [source]);
+        var previousFetch = DateTimeOffset.UtcNow.AddHours(-2);
+        var cachedItem = new FeedItem(
+            "Coventry City linked with a striker",
+            "https://publisher.example/striker",
+            source.Name,
+            previousFetch,
+            SourceId: source.Id,
+            LegalRating: source.LegalRating,
+            AttributionText: source.AttributionText);
+        var cache = new FeedCache
+        {
+            Feeds = new Dictionary<string, FeedCacheEntry>(StringComparer.Ordinal)
+            {
+                [source.Id] = new FeedCacheEntry(
+                    "\"v1\"",
+                    previousFetch,
+                    [cachedItem],
+                    previousFetch,
+                    LastItemsReturned: 1,
+                    LastCoventryMatches: 1,
+                    LastTransferMatches: 1)
+            }
+        };
+        await JsonDataStore.WriteAsync(cachePath, cache);
+        using (var handler = new StubHandler((request, _) =>
+        {
+            Assert(request.Headers.IfNoneMatch.Any(tag => tag.Tag == "\"v1\""), "ETag should be sent conditionally.");
+            Assert(request.Headers.IfModifiedSince.HasValue, "Last-Modified should be sent conditionally.");
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified));
+        }))
+        using (var client = new HttpClient(handler))
+        {
+            var result = await new FeedCollector(client).CollectAsync(cachePath, sourcesPath);
+            Assert(result.Items.Count == 1 && result.Diagnostics.Single().Status == "not-modified",
+                "A 304 should reuse explicitly cacheable items.");
+        }
+
+        using var cooldownHandler = new StubHandler((_, _) =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+            response.Headers.RetryAfter = new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromHours(2));
+            return Task.FromResult(response);
+        });
+        using var cooldownClient = new HttpClient(cooldownHandler);
+        var cooldownCachePath = Path.Combine(directory, "cooldown-cache.json");
+        var firstFailure = await new FeedCollector(cooldownClient).CollectAsync(cooldownCachePath, sourcesPath);
+        Assert(firstFailure.FailedFeeds == 1, "HTTP 429 should be reported as a failed fetch.");
+        var secondAttempt = await new FeedCollector(cooldownClient).CollectAsync(cooldownCachePath, sourcesPath);
+        Assert(secondAttempt.Diagnostics.Single().Status == "cooldown", "Retry-After should suppress the next request.");
+        Assert(cooldownHandler.RequestCount == 1, "The source must not be fetched during its cooldown.");
+    }
+    finally
+    {
+        Directory.Delete(directory, recursive: true);
+    }
+}
+
+static async Task DiscoversCandidates()
+{
+    var directory = NewTempDirectory();
+    try
+    {
+        var existing = CreateSource(
+            "existing",
+            enabled: false,
+            legalRating: "green",
+            automationAllowed: false);
+        var registry = new SourceRegistry
+        {
+            Sources = [existing],
+            CoventryPlayerCoachAliases = []
+        };
+        var sourcesPath = Path.Combine(directory, "sources.json");
+        var candidatesPath = Path.Combine(directory, "candidates.json");
+        var reportPath = Path.Combine(directory, "report.json");
+        var docsPath = Path.Combine(directory, "sources.md");
+        var cachePath = Path.Combine(directory, "cache.json");
+        await File.WriteAllTextAsync(sourcesPath, JsonSerializer.Serialize(registry, JsonDataStore.Options));
+        await File.WriteAllTextAsync(docsPath, $"before\n<!-- AUTO SOURCE DISCOVERY START -->\nold\n<!-- AUTO SOURCE DISCOVERY END -->\nafter\n");
+
+        var recentFeed = File.ReadAllText(Fixture("rumours.rss"))
+            .Replace(
+                "Fri, 18 Dec 2026 12:00:00 GMT",
+                DateTimeOffset.UtcNow.ToString("r", CultureInfo.InvariantCulture),
+                StringComparison.Ordinal);
+        var irrelevantFeed = """
+            <rss version="2.0"><channel><item>
+            <title>Coventry City injury update before Saturday</title>
+            <link>https://publisher.example/injury</link>
+            <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+            </item></channel></rss>
+            """;
+        using var handler = new StubHandler((request, _) =>
+        {
+            var host = request.RequestUri?.Host;
+            if (host == "broken.example")
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden));
+            }
+            var feed = host == "irrelevant.example" ? irrelevantFeed : recentFeed;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(feed, Encoding.UTF8, "application/rss+xml")
+            });
+        });
+        using var client = new HttpClient(handler);
+        var candidates = new SourceDiscoveryPlan
+        {
+            SearchTerms = ["Coventry City transfer rumour"],
+            MaxNewSourcesPerRun = 3,
+            Candidates =
+            [
+                new SourceDiscoveryCandidate(
+                    CreateCandidate("existing", "duplicate.example"),
+                    "Reviewed fixture licence."),
+                new SourceDiscoveryCandidate(
+                    CreateCandidate("valid-new", "valid.example"),
+                    "Reviewed fixture licence."),
+                new SourceDiscoveryCandidate(
+                    CreateCandidate("broken-new", "broken.example"),
+                    "Reviewed fixture licence."),
+                new SourceDiscoveryCandidate(
+                    CreateCandidate("irrelevant-new", "irrelevant.example"),
+                    "Reviewed fixture licence."),
+                new SourceDiscoveryCandidate(
+                    CreateCandidate("red-new", "red.example", legalRating: "red"),
+                    "No permission.")
+            ]
+        };
+        await File.WriteAllTextAsync(candidatesPath, JsonSerializer.Serialize(candidates, JsonDataStore.Options));
+
+        var report = await new SourceDiscovery(client).RunAsync(
+            sourcesPath,
+            candidatesPath,
+            reportPath,
+            docsPath,
+            cachePath);
+        var savedRegistry = await SourceRegistry.LoadAsync(sourcesPath);
+        Assert(savedRegistry.Sources.Count == 2, "Only the unique valid candidate should be added.");
+        Assert(savedRegistry.Sources.Single(source => source.Id == "valid-new").Enabled,
+            "A reviewed, valid and recent candidate should be enabled.");
+        Assert(handler.RequestCount == 3, "Duplicate and RED candidates must be rejected before fetching.");
+        Assert(report.Decisions.Any(decision => decision.Contains("duplicate", StringComparison.OrdinalIgnoreCase)),
+            "Duplicate decisions should be logged.");
+        Assert(report.Decisions.Any(decision => decision.Contains("HTTP 403", StringComparison.Ordinal)),
+            "Blocked endpoints should be logged without retries.");
+        Assert(report.Decisions.Any(decision => decision.Contains("no Coventry transfer", StringComparison.OrdinalIgnoreCase)),
+            "Irrelevant feeds should be rejected and logged.");
+        Assert((await File.ReadAllTextAsync(docsPath)).Contains("Daily discovery and health check", StringComparison.Ordinal),
+            "The source audit should be updated with the daily decision log.");
+    }
+    finally
+    {
+        Directory.Delete(directory, recursive: true);
+    }
+}
+
+static async Task PreservesDataOnEmptyCollection()
+{
+    var directory = NewTempDirectory();
+    try
+    {
+        var outputPath = Path.Combine(directory, "rumours.json");
+        var samplePath = Path.Combine(AppContext.BaseDirectory, "sample-rumours.json");
+        var now = DateTimeOffset.UtcNow;
+        var liveRumour = new RumourProcessor().Create(
+            new FeedItem(
+                "Coventry City linked with a new striker",
+                "https://publisher.example/live",
+                "Fixture source",
+                now,
+                SourceId: "fixture"),
+            now);
+        await JsonDataStore.WriteAsync(outputPath, new RumourDocument
+        {
+            LastUpdatedUtc = now.AddHours(-1),
+            Rumours = [liveRumour]
+        });
+
+        var updater = new RumourDataUpdater();
+        var preserved = await updater.UpdateAsync(outputPath, samplePath, [], now);
+        Assert(preserved.Rumours.Count == 1 && preserved.Rumours[0].Id == liveRumour.Id,
+            "An empty run must preserve the previous live data.");
+        Assert(preserved.IsStaleData && preserved.LastUpdatedUtc == now.AddHours(-1),
+            "An empty run should mark old data stale without changing its last-good timestamp.");
+
+        var emptyPath = Path.Combine(directory, "fresh.json");
+        var fallback = await updater.UpdateAsync(emptyPath, samplePath, [], now);
+        Assert(fallback.IsSampleData && fallback.Rumours.Count > 0,
+            "No prior live data should produce the fictional sample fallback.");
+        Assert(fallback.Rumours.All(rumour => rumour.Url.Length == 0 && rumour.Headline.StartsWith("ILLUSTRATIVE SAMPLE", StringComparison.Ordinal)),
+            "Fallback items must be clearly fictional and must not invent source links.");
+    }
+    finally
+    {
+        Directory.Delete(directory, recursive: true);
     }
 }
 
@@ -332,7 +575,7 @@ static SourceDefinition CreateSource(
     string? apiUrl = null,
     string? credentialEnvironmentVariable = null,
     bool cacheItems = false,
-    int minimumFetchIntervalHours = 24) =>
+    int minimumFetchIntervalMinutes = 30) =>
     new()
     {
         Id = id,
@@ -345,6 +588,7 @@ static SourceDefinition CreateSource(
         LegalRating = legalRating,
         AutomationAllowed = automationAllowed,
         RobotsAllowed = true,
+        PublicMetadataUseApproved = automationAllowed,
         AttributionText = id,
         AllowedFields = ["headline", "sourceName", "publishedAt", "canonicalUrl"],
         RateLimitNotes = "Fixture: at most once per collection.",
@@ -353,9 +597,31 @@ static SourceDefinition CreateSource(
         OutrageousnessPotential = 8,
         Restrictions = legalRating == "amber" ? "Fixture restrictions; disabled until resolved." : string.Empty,
         CredentialEnvironmentVariable = credentialEnvironmentVariable,
-        MinimumFetchIntervalHours = minimumFetchIntervalHours,
+        MinimumFetchIntervalMinutes = minimumFetchIntervalMinutes,
         CacheItems = cacheItems,
-        RetentionDays = 90
+        RetentionDays = 90,
+        UseConditionalRequests = true
+    };
+
+static SourceDefinition CreateCandidate(
+    string id,
+    string host,
+    string legalRating = "green") =>
+    CreateSource(
+        id,
+        enabled: false,
+        legalRating,
+        automationAllowed: true,
+        cacheItems: false) with
+    {
+        HomepageUrl = $"https://{host}/",
+        FeedUrl = $"https://{host}/feed.xml",
+        ApiUrl = null,
+        Type = "rss",
+        PublicMetadataUseApproved = true,
+        TermsUrl = $"https://{host}/terms",
+        Restrictions = legalRating == "amber" ? "Reviewed fixture restrictions." : string.Empty,
+        MinimumFetchIntervalMinutes = 30
     };
 
 static async Task WriteRegistryAsync(string path, List<SourceDefinition> sources)
