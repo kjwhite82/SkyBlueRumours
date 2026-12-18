@@ -1,8 +1,8 @@
 {
   "feeds": {
     "the72-coventry": {
-      "eTag": "\u00225dc6a0f410d6765fb34da78b9678b7d3\u0022",
-      "lastModified": "2026-12-18T15:16:34+00:00",
+      "eTag": "\u00225161cb354e2da85c11fe108aea81af27\u0022",
+      "lastModified": "2026-12-18T15:46:24+00:00",
       "items": [
         {
           "headline": "Sheffield United target January move for Coventry City man",
@@ -52,7 +52,7 @@
           "headline": "Derby County need to rekindle transfer pursuit of Coventry City man in January amid injury crisis: Opinion",
           "url": "https://the72.co.uk/2026/10/20/derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=derby-county-rekindle-interest-jake-bidwell-coventry-city-opinion",
           "sourceName": "The72 \u2014 Coventry City",
-          "publishedAtUtc": "2026-10-20T08:50:57+01:00",
+          "publishedAtUtc": "2026-10-20T07:50:57+00:00",
           "searchTerm": null,
           "sourceId": "the72-coventry",
           "legalRating": "amber",
@@ -60,14 +60,14 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T15:25:03.843855+00:00",
+      "lastFetchedAtUtc": "2026-12-18T15:59:12.6841521+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 10,
       "lastCoventryMatches": 6,
-      "lastTransferMatches": 9
+      "lastTransferMatches": 8
     },
     "sportwitness-coventry": {
       "eTag": "W/\u00224476-662e9fd7d5327\u0022",
@@ -107,7 +107,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T15:25:04.0237032+00:00",
+      "lastFetchedAtUtc": "2026-12-18T15:59:12.8350634+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,

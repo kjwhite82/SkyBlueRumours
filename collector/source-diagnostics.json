@@ -1,19 +1,19 @@
 {
-  "lastRunAtUtc": "2026-12-18T15:54:12.4623626+00:00",
+  "lastRunAtUtc": "2026-12-18T15:59:12.8760471+00:00",
   "sources": [
     {
       "sourceId": "the72-coventry",
       "sourceName": "The72 \u2014 Coventry City",
       "enabled": true,
-      "status": "rate-limited",
+      "status": "ok",
       "itemsReturned": 10,
       "coventryMatches": 6,
-      "transferMatches": 9,
+      "transferMatches": 8,
       "included": 5,
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
-      "message": "Fetched within the last 30 minute(s).",
+      "message": null,
       "feedUrl": "https://the72.co.uk/tag/coventry-city/feed/",
       "rssClassification": "rss-caution"
     },
@@ -21,7 +21,7 @@
       "sourceId": "sportwitness-coventry",
       "sourceName": "Sport Witness \u2014 Coventry City",
       "enabled": true,
-      "status": "rate-limited",
+      "status": "not-modified",
       "itemsReturned": 10,
       "coventryMatches": 5,
       "transferMatches": 8,
@@ -29,7 +29,7 @@
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
-      "message": "Fetched within the last 30 minute(s).",
+      "message": null,
       "feedUrl": "https://sportwitness.co.uk/category/premier-league/coventry-city/feed/",
       "rssClassification": "rss-caution"
     },
