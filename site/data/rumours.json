@@ -1,17 +1,9 @@
 {
-<<<<<<< HEAD
   "lastUpdatedUtc": "2026-12-18T15:29:05.3577575+00:00",
   "lastAttemptedAtUtc": "2026-12-18T15:29:05.3577575+00:00",
   "isSampleData": false,
   "isStaleData": false,
   "fallbackMessage": null,
-=======
-  "lastUpdatedUtc": null,
-  "lastAttemptedAtUtc": "2026-12-18T15:15:15.0718633+00:00",
-  "isSampleData": true,
-  "isStaleData": true,
-  "fallbackMessage": "Live collection returned no usable stories. These clearly labelled examples are fictional.",
->>>>>>> e0032fb6304e872c0efff5dac238904bf196e4a8
   "rumours": [
     {
       "id": "e4835ef7e06ecb9d",
@@ -21,7 +13,6 @@
       "url": "https://the72.co.uk/2026/12/17/sheffield-united-eye-coventry-city-kaine-kesler-hayden/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=sheffield-united-eye-coventry-city-kaine-kesler-hayden",
       "sourceId": "the72-coventry",
       "legalRating": "amber",
-<<<<<<< HEAD
       "sources": [
         {
           "sourceId": "the72-coventry",
@@ -36,38 +27,6 @@
       "firstSeenAtUtc": "2026-12-18T15:25:04.0507308+00:00",
       "playerName": null,
       "currentClub": null,
-=======
-      "sources": [],
-      "publishedAtUtc": null,
-      "firstSeenAtUtc": "2026-12-18T15:15:15.0718633+00:00",
-      "playerName": "Fictional forward",
-      "currentClub": "Lunar League",
-      "linkedClub": "Coventry City",
-      "type": "incoming",
-      "reportedFee": "one moon rock",
-      "credibility": "weakRumour",
-      "outrageousnessScore": 10,
-      "outrageousnessExplanation": "This is an entirely fictional example with an impossible fee; it is not a real transfer report.",
-      "tags": [
-        "Coventry City",
-        "Transfer news",
-        "Fictional demo"
-      ]
-    },
-    {
-      "id": "sample-lunar-swoop",
-      "headline": "ILLUSTRATIVE SAMPLE \u2014 Sky Blues launch a fictional swoop for a striker from the Lunar League",
-      "summary": "",
-      "sourceName": "Illustrative sample",
-      "url": "",
-      "sourceId": "sample",
-      "legalRating": "amber",
-      "sources": [],
-      "publishedAtUtc": null,
-      "firstSeenAtUtc": "2026-12-18T15:15:15.0718633+00:00",
-      "playerName": "Fictional striker",
-      "currentClub": "Lunar League",
->>>>>>> e0032fb6304e872c0efff5dac238904bf196e4a8
       "linkedClub": "Coventry City",
       "type": "incoming",
       "reportedFee": null,
