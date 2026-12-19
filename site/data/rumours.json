@@ -1,6 +1,6 @@
 {
-  "lastUpdatedUtc": "2026-12-19T04:31:52.2662941+00:00",
-  "lastAttemptedAtUtc": "2026-12-19T04:31:52.2662941+00:00",
+  "lastUpdatedUtc": "2026-12-19T10:32:20.2465179+00:00",
+  "lastAttemptedAtUtc": "2026-12-19T10:32:20.2465179+00:00",
   "isSampleData": false,
   "isStaleData": false,
   "fallbackMessage": null,
@@ -225,12 +225,12 @@
       ]
     },
     {
-      "id": "e4835ef7e06ecb9d",
-      "headline": "Sheffield United target January move for Coventry City man",
+      "id": "62f66579f48a5041",
+      "headline": "Sheffield United target January move for Coventry City man - Yahoo",
       "summary": "",
-      "sourceName": "The72 \u2014 Coventry City",
-      "url": "https://the72.co.uk/2026/12/17/sheffield-united-eye-coventry-city-kaine-kesler-hayden/?utm_source=rss\u0026utm_medium=rss\u0026utm_campaign=sheffield-united-eye-coventry-city-kaine-kesler-hayden",
-      "sourceId": "the72-coventry",
+      "sourceName": "Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYzZFX1k2UzVWSmRPLTAxWjcxaG1fVkcwWk1ZNC1nbUp2cWNCZ05aUXlqb1hIM0FDZ0tqd3RKYmROS3h1S3RPLThCVWxGWXlBTkdlb1FFckc0RnBfSFpNSGZhQXF5aE9fTVpSU0dIR3FHVnRROGtDZnptWUJBRllBUkdsT1oxdmRxSU5RTQ?oc=5",
+      "sourceId": "google-news-coventry-transfer",
       "legalRating": "amber",
       "sources": [
         {
@@ -240,6 +240,14 @@
           "publishedAtUtc": "2026-12-17T10:14:17+00:00",
           "legalRating": "amber",
           "attributionText": "The72"
+        },
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYzZFX1k2UzVWSmRPLTAxWjcxaG1fVkcwWk1ZNC1nbUp2cWNCZ05aUXlqb1hIM0FDZ0tqd3RKYmROS3h1S3RPLThCVWxGWXlBTkdlb1FFckc0RnBfSFpNSGZhQXF5aE9fTVpSU0dIR3FHVnRROGtDZnptWUJBRllBUkdsT1oxdmRxSU5RTQ?oc=5",
+          "publishedAtUtc": "2026-12-17T10:14:17+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
         }
       ],
       "publishedAtUtc": "2026-12-17T10:14:17+00:00",
