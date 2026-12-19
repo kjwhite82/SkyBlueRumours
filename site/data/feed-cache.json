@@ -60,7 +60,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T23:33:49.6618419+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:46.9449079+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -70,7 +70,7 @@
       "lastTransferMatches": 8
     },
     "sportwitness-coventry": {
-      "eTag": "W/\u00224480-662f00cfd5176\u0022",
+      "eTag": "W/\u0022447f-662f51473fd53\u0022",
       "lastModified": null,
       "items": [
         {
@@ -96,7 +96,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T23:33:50.3341647+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:47.8479722+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -110,10 +110,10 @@
       "lastModified": null,
       "items": [
         {
-          "headline": "Sources: Coventry City open talks over Tristen Batanwi deal - Football Insider",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYzRsaFJlb3ZhNWhkNXpqS1BUS0ltaHFNalhhM0wtaC1zQlhIaEdnVkl4c2dPU0MyaGwxVU5yTS1IYlZIUC04dWt2TmhHaUdPcTUwWEZIQWxBcTVrclE0bUJVSlB0RTB3ZGF0bFMzS2s4dW05T1kwU0daN0Qyel9xeXVmZEVnTTNaSHhFUjRQVXVodkREdXZHdVF1MUtVam5VNFV3a25LaEtnclNQYkE4NkxQcw?oc=5",
-          "sourceName": "Football Insider",
-          "publishedAtUtc": "2026-12-16T16:09:12+00:00",
+          "headline": "Mount, Hudson-Odoi, Bassette - our take on Coventry City transfer talk - Coventry Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUy1KTTNpUDBnUjM4RXJLbVlCUm4zbkhhNHE2eVpuODh2cWp2MF9ibExGMk5lT0dNV09qSk9Kdk9RMGx0RGV0N0I4WVUwWWoyakNzdEZGcG43LXRybEM2UURZQVVHbzByd1QtZ3JaekE3Ml9nS2lldTFZazBLWmxMLThrc1Q0NEpJRE5hNWhULUY5TnBoWXZzc245UlMxVnlXQ2tUWWdn0gGrAUFVX3lxTFBtNklvUVhvbGo5di0ybHR6OG14c1BlSVBYVUFpX0lrUmUzTFpFV2txYS1XcXMyRFpHckM3a0VyMXVldWsyVi10dVl5bU94M3FWUU0wR2twVlVFbUVSeXlHUUw3Z3dTN0xuaW1xMFFJTTRvdUpEekF1MDVuMm95VGgzTnAxRl9mRnhRYXI1TzlPalZCRlM1djdtUEVSMHp0QXJlNzJlVWl1UzBLbw?oc=5",
+          "sourceName": "Coventry Telegraph",
+          "publishedAtUtc": "2026-12-18T11:11:58+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -125,6 +125,17 @@
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa3lyem9sbWJtZUtIOEV2RlZzSmotRldOSzNtQ3AzamVTYmphRmxYWmstSng5c18tWkNhTGdRTWFHRXdBUHNxWmVCb3AtMnJsalVEempkSkMyaWtERDhDWWhibkRHd0N5WFhlT2VlUmFEaUc3N0xSMnhOb2l4OVQ1RUE0R1lLYkJtSU9fX0FSX2h1cTBqblJsRzFxSGhwbldHV3lYYlJZanRCZkswNDc5MHFwWnplcU1MZ2xMUHk5N0R5VTRDSU0xQ0FiWGlMZV8t?oc=5",
           "sourceName": "Sports Mole",
           "publishedAtUtc": "2026-12-18T10:03:50+00:00",
+          "searchTerm": null,
+          "sourceId": "google-news-coventry-transfer",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story.",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Sources: Coventry City open talks over Tristen Batanwi deal - Football Insider",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYzRsaFJlb3ZhNWhkNXpqS1BUS0ltaHFNalhhM0wtaC1zQlhIaEdnVkl4c2dPU0MyaGwxVU5yTS1IYlZIUC04dWt2TmhHaUdPcTUwWEZIQWxBcTVrclE0bUJVSlB0RTB3ZGF0bFMzS2s4dW05T1kwU0daN0Qyel9xeXVmZEVnTTNaSHhFUjRQVXVodkREdXZHdVF1MUtVam5VNFV3a25LaEtnclNQYkE4NkxQcw?oc=5",
+          "sourceName": "Football Insider",
+          "publishedAtUtc": "2026-12-16T16:09:12+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -147,17 +158,6 @@
           "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUVNBbUhKNW9jWGpRcEhpbkFSVWJ0NXZwMVBCM3NQYzdzQ1g5czVDT0ZrbGQ5anYwSTA4VEpibk9zVjZITjF1YnpaVWlianNyQ1JZaXpkU1NRcENIV2h6OURBZTZyR3lWQWNYa3lPY21IX2t3cmt3V3duYzdDVWxVY0NtUWNyRHFFWmVSRFh4Ykt2Z21aUDNZN3ZSQXpIRFhlZFd3ZXZlcDdrdlVhYnZxd3JzV3Qtdw?oc=5",
           "sourceName": "MOT Leeds News",
           "publishedAtUtc": "2026-12-18T08:57:07+00:00",
-          "searchTerm": null,
-          "sourceId": "google-news-coventry-transfer",
-          "legalRating": "amber",
-          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story.",
-          "coventryContextVerified": true
-        },
-        {
-          "headline": "Mount, Hudson-Odoi, Bassette - our take on Coventry City transfer talk - Coventry Telegraph",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUy1KTTNpUDBnUjM4RXJLbVlCUm4zbkhhNHE2eVpuODh2cWp2MF9ibExGMk5lT0dNV09qSk9Kdk9RMGx0RGV0N0I4WVUwWWoyakNzdEZGcG43LXRybEM2UURZQVVHbzByd1QtZ3JaekE3Ml9nS2lldTFZazBLWmxMLThrc1Q0NEpJRE5hNWhULUY5TnBoWXZzc245UlMxVnlXQ2tUWWdn0gGrAUFVX3lxTFBtNklvUVhvbGo5di0ybHR6OG14c1BlSVBYVUFpX0lrUmUzTFpFV2txYS1XcXMyRFpHckM3a0VyMXVldWsyVi10dVl5bU94M3FWUU0wR2twVlVFbUVSeXlHUUw3Z3dTN0xuaW1xMFFJTTRvdUpEekF1MDVuMm95VGgzTnAxRl9mRnhRYXI1TzlPalZCRlM1djdtUEVSMHp0QXJlNzJlVWl1UzBLbw?oc=5",
-          "sourceName": "Coventry Telegraph",
-          "publishedAtUtc": "2026-12-18T11:11:58+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -242,10 +242,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer news: Man City defender \u0027to sign\u0027 for Frank Lampard\u0027s side - Sports Mole",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPWnBrZ19aWWJoUjdPa2o3eEdrNzdRVXhueHJSeDhOSFVQRFZnZWxQdUJZanJKZzNDa21FdnJWaEVWVjFPU3VVVzNnUEFlQzdpM1ppQWtGd0YwRGNKU1lSZS1qZVJEa0Y5RjJjbjJGWnlrcnBqaC0ybEk5bHlnSHpKSlNLWjRoQjMySkI5SWF1VU0tLUgta2lublg5bXNnQ2tOOEdmTEdMZGJhaTU2SV9lWjVNSVJjNDh4dE1zdk5JbFlWRGVTZklhZEtiU2pZbHFteHF5YjhscHg3dWctV0FSY2d4aGhaV0k?oc=5",
-          "sourceName": "Sports Mole",
-          "publishedAtUtc": "2026-08-23T07:00:00+00:00",
+          "headline": "Coventry City transfer rumours: Sidiki Cherif - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ha2gxdzVYRHVERGFHaEVIMGJibEJjNFRyNjNmUDc5VEFkZUdaN050WXRSNVZEQzdEWkUwZE5tVUVlYUI3SHpKWi11bW9RdHVGd0UwcF9TcTNFYm5KWEJmakdubHFmZ2c?oc=5",
+          "sourceName": "BBC",
+          "publishedAtUtc": "2026-08-17T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -253,10 +253,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer rumours: Sidiki Cherif - BBC",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ha2gxdzVYRHVERGFHaEVIMGJibEJjNFRyNjNmUDc5VEFkZUdaN050WXRSNVZEQzdEWkUwZE5tVUVlYUI3SHpKWi11bW9RdHVGd0UwcF9TcTNFYm5KWEJmakdubHFmZ2c?oc=5",
-          "sourceName": "BBC",
-          "publishedAtUtc": "2026-08-17T07:00:00+00:00",
+          "headline": "Coventry City transfer news: Man City defender \u0027to sign\u0027 for Frank Lampard\u0027s side - Sports Mole",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPWnBrZ19aWWJoUjdPa2o3eEdrNzdRVXhueHJSeDhOSFVQRFZnZWxQdUJZanJKZzNDa21FdnJWaEVWVjFPU3VVVzNnUEFlQzdpM1ppQWtGd0YwRGNKU1lSZS1qZVJEa0Y5RjJjbjJGWnlrcnBqaC0ybEk5bHlnSHpKSlNLWjRoQjMySkI5SWF1VU0tLUgta2lublg5bXNnQ2tOOEdmTEdMZGJhaTU2SV9lWjVNSVJjNDh4dE1zdk5JbFlWRGVTZklhZEtiU2pZbHFteHF5YjhscHg3dWctV0FSY2d4aGhaV0k?oc=5",
+          "sourceName": "Sports Mole",
+          "publishedAtUtc": "2026-08-23T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -275,10 +275,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City pave way for one more summer signing as free agent market opens up - Coventry Telegraph",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMVV5eEJjQmhxdXVIQUoyZVRMSTFFWFVPWU1uck5KUzdITGRCQ2NKejQxbG5TbldPRng1RFdiM0p2V2haZVBGcnh4dnN1NDBMWnU0dE1fc2tqeGF4YXNiYzFPU2Zyb3J4Z0lRRmFwbXlFVF9aRlp6Q0lrVFhyT3lkbE5yWk9DblFpQjFXbXVIRkMxNnNkdGpaQWNfTWlyMnM?oc=5",
-          "sourceName": "Coventry Telegraph",
-          "publishedAtUtc": "2026-09-04T07:00:00+00:00",
+          "headline": "Coventry City transfer news: Taiwo Awoniyi signs from Nottingham Forest for \u00A39m - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xWHcwdkltNlNYSVJ1ZlN3TnQwOV9pOWF3YVVXMzUwQkJ5MlpKbE16UExSN0xmZUg4R2hIUjQwdXFBN2NfM3pDUlZGb2Y2bHJiRkJ6ZXBKS2VIbFlrNTkwbTJGVnpnUGs?oc=5",
+          "sourceName": "BBC",
+          "publishedAtUtc": "2026-08-16T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -286,10 +286,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer news: Taiwo Awoniyi signs from Nottingham Forest for \u00A39m - BBC",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xWHcwdkltNlNYSVJ1ZlN3TnQwOV9pOWF3YVVXMzUwQkJ5MlpKbE16UExSN0xmZUg4R2hIUjQwdXFBN2NfM3pDUlZGb2Y2bHJiRkJ6ZXBKS2VIbFlrNTkwbTJGVnpnUGs?oc=5",
-          "sourceName": "BBC",
-          "publishedAtUtc": "2026-08-16T07:00:00+00:00",
+          "headline": "Coventry City pave way for one more summer signing as free agent market opens up - Coventry Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMVV5eEJjQmhxdXVIQUoyZVRMSTFFWFVPWU1uck5KUzdITGRCQ2NKejQxbG5TbldPRng1RFdiM0p2V2haZVBGcnh4dnN1NDBMWnU0dE1fc2tqeGF4YXNiYzFPU2Zyb3J4Z0lRRmFwbXlFVF9aRlp6Q0lrVFhyT3lkbE5yWk9DblFpQjFXbXVIRkMxNnNkdGpaQWNfTWlyMnM?oc=5",
+          "sourceName": "Coventry Telegraph",
+          "publishedAtUtc": "2026-09-04T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -462,14 +462,14 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T23:33:50.8989172+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:48.4141367+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 100,
-      "lastCoventryMatches": 81,
-      "lastTransferMatches": 41
+      "lastCoventryMatches": 80,
+      "lastTransferMatches": 42
     },
     "bing-news-coventry-transfer": {
       "eTag": null,
@@ -496,16 +496,27 @@
           "legalRating": "amber",
           "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story.",
           "coventryContextVerified": true
+        },
+        {
+          "headline": "Mount, Hudson-Odoi, Bassette - our take on Coventry City transfer talk",
+          "url": "https://www.msn.com/en-gb/sport/football/mount-hudson-odoi-bassette-our-take-on-coventry-city-transfer-talk/ar-AA2jRjZE",
+          "sourceName": "Bing News (msn.com)",
+          "publishedAtUtc": "2026-12-18T03:04:54+00:00",
+          "searchTerm": null,
+          "sourceId": "bing-news-coventry-transfer",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story.",
+          "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T23:33:51.1657231+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:48.6260111+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 9,
       "lastCoventryMatches": 8,
-      "lastTransferMatches": 3
+      "lastTransferMatches": 4
     },
     "coventrylive-transfer": {
       "eTag": null,
@@ -523,7 +534,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-18T23:33:51.8695343+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:49.1170808+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -536,9 +547,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:52.4731287+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:49.6193381+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 21,
@@ -546,25 +557,25 @@
       "lastTransferMatches": 1
     },
     "guardian-football": {
-      "eTag": "W/\u0022hash4907386947474356151\u0022",
+      "eTag": "W/\u0022hash-2194419056939901996\u0022",
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:52.5426469+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:49.8534896+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 58,
       "lastCoventryMatches": 0,
-      "lastTransferMatches": 8
+      "lastTransferMatches": 7
     },
     "teamtalk-football": {
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:52.9780624+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:50.2613928+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 30,
@@ -575,9 +586,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:53.3459573+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:50.7603405+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 39,
@@ -588,7 +599,7 @@
       "eTag": "\u002214d258483af086a73d00320a205b9d1e\u0022",
       "lastModified": "2026-12-18T22:46:19+00:00",
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:53.9727414+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:51.0302486+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 3,
       "cooldownUntilUtc": null,
@@ -601,9 +612,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:54.1938876+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:51.9876198+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,
@@ -614,9 +625,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-18T23:33:54.8860295+00:00",
+      "lastFetchedAtUtc": "2026-12-19T04:31:52.2543589+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 3,
+      "consecutiveEmptyRuns": 4,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,

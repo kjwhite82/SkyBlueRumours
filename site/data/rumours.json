@@ -1,6 +1,6 @@
 {
-  "lastUpdatedUtc": "2026-12-18T23:33:54.8978496+00:00",
-  "lastAttemptedAtUtc": "2026-12-18T23:33:54.8978496+00:00",
+  "lastUpdatedUtc": "2026-12-19T04:31:52.2662941+00:00",
+  "lastAttemptedAtUtc": "2026-12-19T04:31:52.2662941+00:00",
   "isSampleData": false,
   "isStaleData": false,
   "fallbackMessage": null,
@@ -29,6 +29,14 @@
           "publishedAtUtc": "2026-12-18T11:04:54+00:00",
           "legalRating": "amber",
           "attributionText": "CoventryLive / Coventry Telegraph"
+        },
+        {
+          "sourceId": "bing-news-coventry-transfer",
+          "sourceName": "Bing News (msn.com)",
+          "url": "https://www.msn.com/en-gb/sport/football/mount-hudson-odoi-bassette-our-take-on-coventry-city-transfer-talk/ar-AA2jRjZE",
+          "publishedAtUtc": "2026-12-18T03:04:54+00:00",
+          "legalRating": "amber",
+          "attributionText": "Bing News RSS; display the publisher host from the embedded HTTPS story URL when available, and link directly to that story."
         }
       ],
       "publishedAtUtc": "2026-12-18T11:11:58+00:00",
