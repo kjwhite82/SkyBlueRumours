@@ -1,6 +1,6 @@
 {
-  "lastUpdatedUtc": "2026-12-19T10:32:20.2465179+00:00",
-  "lastAttemptedAtUtc": "2026-12-19T10:32:20.2465179+00:00",
+  "lastUpdatedUtc": "2026-12-19T15:44:31.4725998+00:00",
+  "lastAttemptedAtUtc": "2026-12-19T15:44:31.4725998+00:00",
   "isSampleData": false,
   "isStaleData": false,
   "fallbackMessage": null,
@@ -319,11 +319,11 @@
       ]
     },
     {
-      "id": "08babb6894c7356e",
+      "id": "49213a2d0a5b3c36",
       "headline": "Coventry City transfer rumours: Tatsuhiro Sakamoto, Aston Villa - BBC",
       "summary": "",
       "sourceName": "BBC",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSlpNc0cyRnZPb2s0MlNQQllTTlJ6U1U4aU56ZEdydVE3SldHRl9uVWtGZktPNEk5YkNydHdnRDhFOENjWE5Xc2ZZdElCLWFRSmZxYUVpV2VzYzBuYmRSWUFubm9jek8yTnp1X3dCaFVkWDhURlJleV9Ua3dTU0JVZHhqRDM5eUxYQTlnRl9ibGEzY2pyUmd1dnlRSjlWSzJINzZ6UkR5NVVTOGxIWmd4bHZQdnVsLTgzSVlnSHhUc2JFN0pTWExMaWVjOEFCanUyb1hOOUxfUTNtc2dybUVmOGhR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QRE5SOGVyc2g3Y2hqZXZRdDFaUmVYaVVRYVlJYmtwNlJtN1FqeHVMUkxjbzVNeTFHM0tULTRkR05sTS1ZLU1LNHBUZmtIbUdHZjA1clBXMnRwOGd1SV9wMkkyQTVUb0Fk?oc=5",
       "sourceId": "google-news-coventry-transfer",
       "legalRating": "amber",
       "sources": [
@@ -331,6 +331,14 @@
           "sourceId": "google-news-coventry-transfer",
           "sourceName": "BBC",
           "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSlpNc0cyRnZPb2s0MlNQQllTTlJ6U1U4aU56ZEdydVE3SldHRl9uVWtGZktPNEk5YkNydHdnRDhFOENjWE5Xc2ZZdElCLWFRSmZxYUVpV2VzYzBuYmRSWUFubm9jek8yTnp1X3dCaFVkWDhURlJleV9Ua3dTU0JVZHhqRDM5eUxYQTlnRl9ibGEzY2pyUmd1dnlRSjlWSzJINzZ6UkR5NVVTOGxIWmd4bHZQdnVsLTgzSVlnSHhUc2JFN0pTWExMaWVjOEFCanUyb1hOOUxfUTNtc2dybUVmOGhR?oc=5",
+          "publishedAtUtc": "2026-12-15T07:36:46+00:00",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."
+        },
+        {
+          "sourceId": "google-news-coventry-transfer",
+          "sourceName": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QRE5SOGVyc2g3Y2hqZXZRdDFaUmVYaVVRYVlJYmtwNlJtN1FqeHVMUkxjbzVNeTFHM0tULTRkR05sTS1ZLU1LNHBUZmtIbUdHZjA1clBXMnRwOGd1SV9wMkkyQTVUb0Fk?oc=5",
           "publishedAtUtc": "2026-12-15T07:36:46+00:00",
           "legalRating": "amber",
           "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story."

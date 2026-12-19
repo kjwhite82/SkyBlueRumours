@@ -60,7 +60,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-19T10:32:16.4109357+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:27.5962674+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -70,7 +70,7 @@
       "lastTransferMatches": 8
     },
     "sportwitness-coventry": {
-      "eTag": "W/\u0022447e-662f94557532c\u0022",
+      "eTag": "W/\u00224476-662fe4cc2c9c8\u0022",
       "lastModified": null,
       "items": [
         {
@@ -96,7 +96,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-19T10:32:16.7027676+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:27.906339+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -155,7 +155,7 @@
         },
         {
           "headline": "Coventry City transfer rumours: Tatsuhiro Sakamoto, Aston Villa - BBC",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSlpNc0cyRnZPb2s0MlNQQllTTlJ6U1U4aU56ZEdydVE3SldHRl9uVWtGZktPNEk5YkNydHdnRDhFOENjWE5Xc2ZZdElCLWFRSmZxYUVpV2VzYzBuYmRSWUFubm9jek8yTnp1X3dCaFVkWDhURlJleV9Ua3dTU0JVZHhqRDM5eUxYQTlnRl9ibGEzY2pyUmd1dnlRSjlWSzJINzZ6UkR5NVVTOGxIWmd4bHZQdnVsLTgzSVlnSHhUc2JFN0pTWExMaWVjOEFCanUyb1hOOUxfUTNtc2dybUVmOGhR?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QRE5SOGVyc2g3Y2hqZXZRdDFaUmVYaVVRYVlJYmtwNlJtN1FqeHVMUkxjbzVNeTFHM0tULTRkR05sTS1ZLU1LNHBUZmtIbUdHZjA1clBXMnRwOGd1SV9wMkkyQTVUb0Fk?oc=5",
           "sourceName": "BBC",
           "publishedAtUtc": "2026-12-15T07:36:46+00:00",
           "searchTerm": null,
@@ -231,10 +231,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Sheffield United target January move for Coventry City man - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYzZFX1k2UzVWSmRPLTAxWjcxaG1fVkcwWk1ZNC1nbUp2cWNCZ05aUXlqb1hIM0FDZ0tqd3RKYmROS3h1S3RPLThCVWxGWXlBTkdlb1FFckc0RnBfSFpNSGZhQXF5aE9fTVpSU0dIR3FHVnRROGtDZnptWUJBRllBUkdsT1oxdmRxSU5RTQ?oc=5",
-          "sourceName": "Yahoo",
-          "publishedAtUtc": "2026-12-17T10:14:17+00:00",
+          "headline": "Coventry City transfer news: Aurele Amenda signs in deal worth more than \u00A317m - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5YclhJWGZWd0tFQVlzZnM1cjVSSUJocGh6WXdIQzRTcGZ3TGtKRGgzMkF3d0VpdGJSeDM4RVo3OERKTm5YMTFGbGQ2eFpVWGFWeURuZ2V2LTVPMXJiRlVIOWZJd2Q3VFU?oc=5",
+          "sourceName": "BBC",
+          "publishedAtUtc": "2026-07-15T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -242,10 +242,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer news: Aurele Amenda signs in deal worth more than \u00A317m - BBC",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5YclhJWGZWd0tFQVlzZnM1cjVSSUJocGh6WXdIQzRTcGZ3TGtKRGgzMkF3d0VpdGJSeDM4RVo3OERKTm5YMTFGbGQ2eFpVWGFWeURuZ2V2LTVPMXJiRlVIOWZJd2Q3VFU?oc=5",
-          "sourceName": "BBC",
-          "publishedAtUtc": "2026-07-15T07:00:00+00:00",
+          "headline": "Sheffield United target January move for Coventry City man - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYzZFX1k2UzVWSmRPLTAxWjcxaG1fVkcwWk1ZNC1nbUp2cWNCZ05aUXlqb1hIM0FDZ0tqd3RKYmROS3h1S3RPLThCVWxGWXlBTkdlb1FFckc0RnBfSFpNSGZhQXF5aE9fTVpSU0dIR3FHVnRROGtDZnptWUJBRllBUkdsT1oxdmRxSU5RTQ?oc=5",
+          "sourceName": "Yahoo",
+          "publishedAtUtc": "2026-12-17T10:14:17+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -286,10 +286,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City transfer news: Taiwo Awoniyi signs from Nottingham Forest for \u00A39m - BBC",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xWHcwdkltNlNYSVJ1ZlN3TnQwOV9pOWF3YVVXMzUwQkJ5MlpKbE16UExSN0xmZUg4R2hIUjQwdXFBN2NfM3pDUlZGb2Y2bHJiRkJ6ZXBKS2VIbFlrNTkwbTJGVnpnUGs?oc=5",
-          "sourceName": "BBC",
-          "publishedAtUtc": "2026-08-16T07:00:00+00:00",
+          "headline": "Coventry City pave way for one more summer signing as free agent market opens up - Coventry Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMVV5eEJjQmhxdXVIQUoyZVRMSTFFWFVPWU1uck5KUzdITGRCQ2NKejQxbG5TbldPRng1RFdiM0p2V2haZVBGcnh4dnN1NDBMWnU0dE1fc2tqeGF4YXNiYzFPU2Zyb3J4Z0lRRmFwbXlFVF9aRlp6Q0lrVFhyT3lkbE5yWk9DblFpQjFXbXVIRkMxNnNkdGpaQWNfTWlyMnM?oc=5",
+          "sourceName": "Coventry Telegraph",
+          "publishedAtUtc": "2026-09-04T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -297,10 +297,10 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Coventry City pave way for one more summer signing as free agent market opens up - Coventry Telegraph",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMVV5eEJjQmhxdXVIQUoyZVRMSTFFWFVPWU1uck5KUzdITGRCQ2NKejQxbG5TbldPRng1RFdiM0p2V2haZVBGcnh4dnN1NDBMWnU0dE1fc2tqeGF4YXNiYzFPU2Zyb3J4Z0lRRmFwbXlFVF9aRlp6Q0lrVFhyT3lkbE5yWk9DblFpQjFXbXVIRkMxNnNkdGpaQWNfTWlyMnM?oc=5",
-          "sourceName": "Coventry Telegraph",
-          "publishedAtUtc": "2026-09-04T07:00:00+00:00",
+          "headline": "Coventry City transfer news: Taiwo Awoniyi signs from Nottingham Forest for \u00A39m - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xWHcwdkltNlNYSVJ1ZlN3TnQwOV9pOWF3YVVXMzUwQkJ5MlpKbE16UExSN0xmZUg4R2hIUjQwdXFBN2NfM3pDUlZGb2Y2bHJiRkJ6ZXBKS2VIbFlrNTkwbTJGVnpnUGs?oc=5",
+          "sourceName": "BBC",
+          "publishedAtUtc": "2026-08-16T07:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -363,17 +363,6 @@
           "coventryContextVerified": true
         },
         {
-          "headline": "Portsmouth must consider transfer swoop for Coventry City man in January following Jayden Meghoma\u2019s injury: Opinion - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOUx1aG9TU05NdGIyU21BWGIxSXRmLVpPRFQwN1JDR2ZfaEtfeE5yY0U0cFFNQWRtbjdiOTFwZjdWc2Y3V0VNa3hzYTdHamZHSV96YjhveW9kNnc3UFZFVENXdm1hYnItMVhROWpEUUdzTy00NXFIakQ4YzQzWE9CQ0FqUmlsZGNXbFZXZ1JCclQ?oc=5",
-          "sourceName": "Yahoo",
-          "publishedAtUtc": "2026-12-04T08:00:00+00:00",
-          "searchTerm": null,
-          "sourceId": "google-news-coventry-transfer",
-          "legalRating": "amber",
-          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story.",
-          "coventryContextVerified": true
-        },
-        {
           "headline": "Coventry City transfer news: Major Gustavo Hamer update as Sky Blues \u0027agree deal\u0027 for former star - Sports Mole",
           "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNWnQtQ09kaFlNMktXX2ZReERiYjcybFNGMWtwRnB3Y0kyYy00dmRjdm8tSlBTRHFuZm5rZEY2S1hYNmZDcm1xdHpwUXV0d1d0QjNiQ0FZdTliYUhXMmVNYy1SdkpMYjJaeEhSLWlJaGhTT3NwN2ZkWlA3cGdFakNneVBBQmFqajM0c1lpVkNTaEFmazJzY1hpUzNjU2VuRDN4U3ptYTJYT3J0T29NdEZUcUZCblV5TEtjR2pJOWd4VG8wYnUxTHpaRGRlZDh0bUVrREM3QTlVTUZPNENGTTdEaV9YOVpOWHdyNnc?oc=5",
           "sourceName": "Sports Mole",
@@ -389,6 +378,17 @@
           "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYjlKQ3UtWkt4WHZfRHJCd2FBeEczZGxYSU11UjZveVFrSDc1UjExY1QyVXdnMjdpYkVaY2NDSnhJNG1XTlVVTS1QMWp1SDJfS2tfT0pWbW9UN2JfaWxMOURoR1J3LU1pcXpjMnJXYkluVS1wMTZOYkFmeUN3ZEF4ekVPSDRHQzZlTVlFTkpRWjVpSTdkOWg2TTdDejhwRHNKcFlOWUZwdV9qcldnWU9xbUdvT3VDN1BtTTk0TkN4clhyNC01Q2l1OWNpZGZGMkppMUdCaTFOU0Q?oc=5",
           "sourceName": "Sports Mole",
           "publishedAtUtc": "2026-08-05T07:00:00+00:00",
+          "searchTerm": null,
+          "sourceId": "google-news-coventry-transfer",
+          "legalRating": "amber",
+          "attributionText": "Google News RSS; use the publisher name provided in the RSS source element. The item link is a Google News redirect to the original story.",
+          "coventryContextVerified": true
+        },
+        {
+          "headline": "Portsmouth must consider transfer swoop for Coventry City man in January following Jayden Meghoma\u2019s injury: Opinion - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOUx1aG9TU05NdGIyU21BWGIxSXRmLVpPRFQwN1JDR2ZfaEtfeE5yY0U0cFFNQWRtbjdiOTFwZjdWc2Y3V0VNa3hzYTdHamZHSV96YjhveW9kNnc3UFZFVENXdm1hYnItMVhROWpEUUdzTy00NXFIakQ4YzQzWE9CQ0FqUmlsZGNXbFZXZ1JCclQ?oc=5",
+          "sourceName": "Yahoo",
+          "publishedAtUtc": "2026-12-04T08:00:00+00:00",
           "searchTerm": null,
           "sourceId": "google-news-coventry-transfer",
           "legalRating": "amber",
@@ -473,7 +473,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-19T10:32:17.3143411+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:28.4651157+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -520,7 +520,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-19T10:32:17.5748094+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:28.7955984+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -545,7 +545,7 @@
           "coventryContextVerified": true
         }
       ],
-      "lastFetchedAtUtc": "2026-12-19T10:32:17.9837188+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:29.1937549+00:00",
       "consecutiveFailures": 0,
       "consecutiveEmptyRuns": 0,
       "cooldownUntilUtc": null,
@@ -558,22 +558,22 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:18.5021022+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:29.5865306+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 21,
+      "lastItemsReturned": 20,
       "lastCoventryMatches": 0,
       "lastTransferMatches": 1
     },
     "guardian-football": {
-      "eTag": "W/\u0022hash-3442639380847898093\u0022",
+      "eTag": "W/\u0022hash2367075663903637888\u0022",
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:18.6038035+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:29.6605485+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 58,
@@ -584,35 +584,35 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:18.9788162+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:29.8768764+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 27,
+      "lastItemsReturned": 25,
       "lastCoventryMatches": 0,
-      "lastTransferMatches": 18
+      "lastTransferMatches": 16
     },
     "football365": {
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:19.3385619+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:30.1494337+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
-      "lastItemsReturned": 34,
+      "lastItemsReturned": 25,
       "lastCoventryMatches": 0,
-      "lastTransferMatches": 17
+      "lastTransferMatches": 9
     },
     "talksport-football": {
-      "eTag": "\u0022f2f023953b1fb73b71ef643921f90695\u0022",
-      "lastModified": "2026-12-19T10:12:40+00:00",
+      "eTag": "\u002255f8ba3365c2cb952a2ab3e3fa57cce9\u0022",
+      "lastModified": "2026-12-19T00:00:10+00:00",
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:19.9559606+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:30.383998+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 4,
+      "consecutiveEmptyRuns": 5,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 100,
@@ -623,9 +623,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:20.1354515+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:31.2349536+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,
@@ -636,9 +636,9 @@
       "eTag": null,
       "lastModified": null,
       "items": [],
-      "lastFetchedAtUtc": "2026-12-19T10:32:20.2345161+00:00",
+      "lastFetchedAtUtc": "2026-12-19T15:44:31.46231+00:00",
       "consecutiveFailures": 0,
-      "consecutiveEmptyRuns": 5,
+      "consecutiveEmptyRuns": 6,
       "cooldownUntilUtc": null,
       "lastError": null,
       "lastItemsReturned": 15,
